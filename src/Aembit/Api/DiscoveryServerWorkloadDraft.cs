@@ -46,4 +46,27 @@ public sealed class DiscoveryServerWorkloadDraft
             AuthScheme.None,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get api alpha server workload drafts by id
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<VoidResponse, RawError>> GetApiAlphaServerWorkloadDraftsByIdAsResult(GetApiAlphaServerWorkloadDraftsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/alpha/server-workload-drafts/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
 }

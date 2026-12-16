@@ -11,6 +11,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 - **Signature**: `DeleteUser(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteUserError>> DeleteUserAsResult(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 - **Signature**: `GetUser(GetUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `UserDto`
+- **Result**: `Task<ApiResult<UserDto, GetUserError>> GetUserAsResult(GetUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 - **Signature**: `GetUsers(GetUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `UserListDto`
+- **Result**: `Task<ApiResult<UserListDto, GetUsersError>> GetUsersAsResult(GetUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUsersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 - **Signature**: `PatchUser(PatchUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `UserDto`
+- **Result**: `Task<ApiResult<UserDto, PatchUserError>> PatchUserAsResult(PatchUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 
 - **Signature**: `PostUser(PostUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UserDto`
+- **Result**: `Task<ApiResult<UserDto, PostUserError>> PostUserAsResult(PostUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 - **Signature**: `PostUserUnlock(PostUserUnlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GenericResponseDto`
+- **Result**: `Task<ApiResult<GenericResponseDto, PostUserUnlockError>> PostUserUnlockAsResult(PostUserUnlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostUserUnlockError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +105,7 @@ Accessor: `client.User` · Source: `src/Aembit/Api/User.cs` · 7 operations
 - **Signature**: `PutUser(PutUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `UserDto`
+- **Result**: `Task<ApiResult<UserDto, PutUserError>> PutUserAsResult(PutUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

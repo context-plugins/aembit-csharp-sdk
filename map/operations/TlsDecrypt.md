@@ -10,5 +10,6 @@ Accessor: `client.TlsDecrypt` · Source: `src/Aembit/Api/TlsDecrypt.cs` · 1 ope
 
 - **Signature**: `RootCa(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> RootCaAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 

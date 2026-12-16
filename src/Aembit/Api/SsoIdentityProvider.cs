@@ -54,6 +54,32 @@ public sealed class SsoIdentityProvider
             cancellationToken);
 
     /// <summary>
+    /// Delete a SSO Identity Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteIdentityProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a SSO Identity Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteIdentityProviderError>> DeleteIdentityProviderAsResult(DeleteIdentityProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/sso-idps/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteIdentityProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class SsoIdentityProvider
             cancellationToken);
 
     /// <summary>
+    /// Get a SSO Identity Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1SsoIdpsResponse"/> of <see cref="GetIdentityProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Get a SSO Identity Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ApiV1SsoIdpsResponse, GetIdentityProviderError>> GetIdentityProviderAsResult(GetIdentityProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/sso-idps/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiV1SsoIdpsResponse>(),
+            GetIdentityProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Verify the SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class SsoIdentityProvider
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/sso-idps/{id}/verification"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GenericResponseDto>(),
+            GetIdentityProviderVerificationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Verify the SSO Identity Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GenericResponseDto"/> of <see cref="GetIdentityProviderVerificationError"/> instance.</returns>
+    /// <remarks>
+    /// Verify the SSO Identity Provider has all necessary configuration data.
+    /// </remarks>
+    public Task<ApiResult<GenericResponseDto, GetIdentityProviderVerificationError>> GetIdentityProviderVerificationAsResult(GetIdentityProviderVerificationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/sso-idps/{id}/verification"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -141,6 +219,38 @@ public sealed class SsoIdentityProvider
             cancellationToken);
 
     /// <summary>
+    /// Get a page of SSO Identity Providers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SsoIdentityProviderDtoListDto"/> of <see cref="GetIdentityProvidersError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of SSO Identity Providers.
+    /// </remarks>
+    public Task<ApiResult<SsoIdentityProviderDtoListDto, GetIdentityProvidersError>> GetIdentityProvidersAsResult(GetIdentityProvidersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/sso-idps"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SsoIdentityProviderDtoListDto>(),
+            GetIdentityProvidersError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -155,6 +265,32 @@ public sealed class SsoIdentityProvider
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/sso-idps/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1SsoIdpsResponse>(),
+            PatchIdentityProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Patch a SSO Identity Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1SsoIdpsResponse"/> of <see cref="PatchIdentityProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a SSO Identity Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ApiV1SsoIdpsResponse, PatchIdentityProviderError>> PatchIdentityProviderAsResult(PatchIdentityProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/sso-idps/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -195,6 +331,32 @@ public sealed class SsoIdentityProvider
             cancellationToken);
 
     /// <summary>
+    /// Create a SSO Identity Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1SsoIdpsResponse"/> of <see cref="PostIdentityProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Create a SSO Identity Provider.
+    /// </remarks>
+    public Task<ApiResult<ApiV1SsoIdpsResponse, PostIdentityProviderError>> PostIdentityProviderAsResult(PostIdentityProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/sso-idps"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1SsoIdpsResponse>(),
+            PostIdentityProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -209,6 +371,32 @@ public sealed class SsoIdentityProvider
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/sso-idps"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1SsoIdpsResponse>(),
+            PutIdentityProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a SSO Identity Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1SsoIdpsResponse"/> of <see cref="PutIdentityProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Update a SSO Identity Provider.
+    /// </remarks>
+    public Task<ApiResult<ApiV1SsoIdpsResponse, PutIdentityProviderError>> PutIdentityProviderAsResult(PutIdentityProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/sso-idps"),
             [],
             [],

@@ -53,6 +53,32 @@ public sealed class AgentController
             cancellationToken);
 
     /// <summary>
+    /// Delete an Agent Controller
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteAgentControllerError"/> instance.</returns>
+    /// <remarks>
+    /// Delete an Agent Controller identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteAgentControllerError>> DeleteAgentControllerAsResult(DeleteAgentControllerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/agent-controllers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteAgentControllerError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class AgentController
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/agent-controllers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AgentControllerDto>(),
+            GetAgentControllerError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get an Agent Controller
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentControllerDto"/> of <see cref="GetAgentControllerError"/> instance.</returns>
+    /// <remarks>
+    /// Get an Agent Controller identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AgentControllerDto, GetAgentControllerError>> GetAgentControllerAsResult(GetAgentControllerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/agent-controllers/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -114,6 +166,39 @@ public sealed class AgentController
             cancellationToken);
 
     /// <summary>
+    /// Get a page of Agent Controllers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentControllerListDto"/> of <see cref="GetAgentControllersError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Agent Controllers.
+    /// </remarks>
+    public Task<ApiResult<AgentControllerListDto, GetAgentControllersError>> GetAgentControllersAsResult(GetAgentControllersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/agent-controllers"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+                new Param("check-tls-type", request.CheckTlsType),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AgentControllerListDto>(),
+            GetAgentControllersError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -128,6 +213,32 @@ public sealed class AgentController
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/agent-controllers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AgentControllerDto>(),
+            PatchAgentControllerError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Patch an Agent Controller
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentControllerDto"/> of <see cref="PatchAgentControllerError"/> instance.</returns>
+    /// <remarks>
+    /// Patch an Agent Controller identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AgentControllerDto, PatchAgentControllerError>> PatchAgentControllerAsResult(PatchAgentControllerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/agent-controllers/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -168,6 +279,32 @@ public sealed class AgentController
             cancellationToken);
 
     /// <summary>
+    /// Create an Agent Controller
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentControllerDto"/> of <see cref="PostAgentControllerError"/> instance.</returns>
+    /// <remarks>
+    /// Create an Agent Controller.
+    /// </remarks>
+    public Task<ApiResult<AgentControllerDto, PostAgentControllerError>> PostAgentControllerAsResult(PostAgentControllerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/agent-controllers"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AgentControllerDto>(),
+            PostAgentControllerError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Generate a Device Code for an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -195,6 +332,32 @@ public sealed class AgentController
             cancellationToken);
 
     /// <summary>
+    /// Generate a Device Code for an Agent Controller
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentControllerDeviceCodeDto"/> of <see cref="PostAgentControllerDeviceCodeError"/> instance.</returns>
+    /// <remarks>
+    /// Generate a Device Code for an Agent Controller.
+    /// </remarks>
+    public Task<ApiResult<AgentControllerDeviceCodeDto, PostAgentControllerDeviceCodeError>> PostAgentControllerDeviceCodeAsResult(PostAgentControllerDeviceCodeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/agent-controllers/{agentControllerExternalId}/device-code"),
+            [new TemplateParam("agentControllerExternalId", request.AgentControllerExternalId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<AgentControllerDeviceCodeDto>(),
+            PostAgentControllerDeviceCodeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -209,6 +372,32 @@ public sealed class AgentController
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/agent-controllers"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AgentControllerDto>(),
+            PutAgentControllerError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update an Agent Controller
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentControllerDto"/> of <see cref="PutAgentControllerError"/> instance.</returns>
+    /// <remarks>
+    /// Update an Agent Controller.
+    /// </remarks>
+    public Task<ApiResult<AgentControllerDto, PutAgentControllerError>> PutAgentControllerAsResult(PutAgentControllerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/agent-controllers"),
             [],
             [],

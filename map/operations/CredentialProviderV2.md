@@ -11,6 +11,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 - **Signature**: `DeleteCredentialProvider2(DeleteCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCredentialProvider2Error>> DeleteCredentialProvider2AsResult(DeleteCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCredentialProvider2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 - **Signature**: `GetCredentialProvider2(GetCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV2CredentialProvidersResponse`
+- **Result**: `Task<ApiResult<ApiV2CredentialProvidersResponse, GetCredentialProvider2Error>> GetCredentialProvider2AsResult(GetCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProvider2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 - **Signature**: `GetCredentialProviderAuthorizationV2(GetCredentialProviderAuthorizationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetCredentialProviderAuthorizationV2Error>> GetCredentialProviderAuthorizationV2AsResult(GetCredentialProviderAuthorizationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProviderAuthorizationV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +57,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 - **Signature**: `GetCredentialProviderVerificationV2(GetCredentialProviderVerificationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GenericResponseDto`
+- **Result**: `Task<ApiResult<GenericResponseDto, GetCredentialProviderVerificationV2Error>> GetCredentialProviderVerificationV2AsResult(GetCredentialProviderVerificationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProviderVerificationV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +72,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 - **Signature**: `GetCredentialProvidersV2(GetCredentialProvidersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `CredentialProviderV2DtoCredentialProviderListDto`
+- **Result**: `Task<ApiResult<CredentialProviderV2DtoCredentialProviderListDto, GetCredentialProvidersV2Error>> GetCredentialProvidersV2AsResult(GetCredentialProvidersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProvidersV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +88,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 - **Signature**: `PatchCredentialProviderV2(PatchCredentialProviderV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV2CredentialProvidersResponse`
+- **Result**: `Task<ApiResult<ApiV2CredentialProvidersResponse, PatchCredentialProviderV2Error>> PatchCredentialProviderV2AsResult(PatchCredentialProviderV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchCredentialProviderV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +104,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 
 - **Signature**: `PostCredentialProvider2(PostCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV2CredentialProvidersResponse`
+- **Result**: `Task<ApiResult<ApiV2CredentialProvidersResponse, PostCredentialProvider2Error>> PostCredentialProvider2AsResult(PostCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostCredentialProvider2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -113,6 +120,7 @@ Accessor: `client.CredentialProviderV2` · Source: `src/Aembit/Api/CredentialPro
 
 - **Signature**: `PutCredentialProvider2(PutCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV2CredentialProvidersResponse`
+- **Result**: `Task<ApiResult<ApiV2CredentialProvidersResponse, PutCredentialProvider2Error>> PutCredentialProvider2AsResult(PutCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutCredentialProvider2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

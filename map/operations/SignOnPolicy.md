@@ -10,6 +10,7 @@ Accessor: `client.SignOnPolicy` · Source: `src/Aembit/Api/SignOnPolicy.cs` · 1
 
 - **Signature**: `GetSignonPolicy(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetSignInPolicyDto`
+- **Result**: `Task<ApiResult<GetSignInPolicyDto, GetSignonPolicyError>> GetSignonPolicyAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSignonPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

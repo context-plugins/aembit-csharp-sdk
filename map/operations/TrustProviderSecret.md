@@ -11,6 +11,7 @@ Accessor: `client.TrustProviderSecret` · Source: `src/Aembit/Api/TrustProviderS
 - **Signature**: `DeleteTrustProviderSecret(DeleteTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TpId`, `SecretId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteTrustProviderSecretError>> DeleteTrustProviderSecretAsResult(DeleteTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTrustProviderSecretError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.TrustProviderSecret` · Source: `src/Aembit/Api/TrustProviderS
 - **Signature**: `GetTrustProviderSecret(GetTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TpId`, `SecretId`
 - **Returns**: `TrustProviderDto`
+- **Result**: `Task<ApiResult<TrustProviderDto, GetTrustProviderSecretError>> GetTrustProviderSecretAsResult(GetTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTrustProviderSecretError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -41,6 +43,7 @@ Accessor: `client.TrustProviderSecret` · Source: `src/Aembit/Api/TrustProviderS
   - required: `TpId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`
 - **Returns**: `TrustProviderSecretDtoListDto`
+- **Result**: `Task<ApiResult<TrustProviderSecretDtoListDto, GetTrustProvidersSecretsError>> GetTrustProvidersSecretsAsResult(GetTrustProvidersSecretsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTrustProvidersSecretsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.TrustProviderSecret` · Source: `src/Aembit/Api/TrustProviderS
 - **Signature**: `PostTrustProviderSecret(PostTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TpId`
 - **Returns**: `TrustProviderSecretDto`
+- **Result**: `Task<ApiResult<TrustProviderSecretDto, PostTrustProviderSecretError>> PostTrustProviderSecretAsResult(PostTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostTrustProviderSecretError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -53,6 +53,32 @@ public sealed class Routing
             cancellationToken);
 
     /// <summary>
+    /// Get a Routing
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RoutingDto"/> of <see cref="GetRoutingError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Routing identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<RoutingDto, GetRoutingError>> GetRoutingAsResult(GetRoutingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/routings/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RoutingDto>(),
+            GetRoutingError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Routings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,38 @@ public sealed class Routing
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/routings"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RoutingDtoListDto>(),
+            GetRoutingsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Routings
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RoutingDtoListDto"/> of <see cref="GetRoutingsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Routings.
+    /// </remarks>
+    public Task<ApiResult<RoutingDtoListDto, GetRoutingsError>> GetRoutingsAsResult(GetRoutingsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/routings"),
             [],
             [
@@ -113,6 +171,32 @@ public sealed class Routing
             cancellationToken);
 
     /// <summary>
+    /// Patch a Routing
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RoutingDto"/> of <see cref="PatchRoutingError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Routing identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<RoutingDto, PatchRoutingError>> PatchRoutingAsResult(PatchRoutingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/routings/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RoutingDto>(),
+            PatchRoutingError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a Routing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -140,6 +224,32 @@ public sealed class Routing
             cancellationToken);
 
     /// <summary>
+    /// Create a Routing
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RoutingDto"/> of <see cref="PostRoutingError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Routing.
+    /// </remarks>
+    public Task<ApiResult<RoutingDto, PostRoutingError>> PostRoutingAsResult(PostRoutingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/routings"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RoutingDto>(),
+            PostRoutingError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Routing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -154,6 +264,32 @@ public sealed class Routing
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/routings"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RoutingDto>(),
+            PutRoutingError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Routing
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RoutingDto"/> of <see cref="PutRoutingError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Routing.
+    /// </remarks>
+    public Task<ApiResult<RoutingDto, PutRoutingError>> PutRoutingAsResult(PutRoutingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/routings"),
             [],
             [],

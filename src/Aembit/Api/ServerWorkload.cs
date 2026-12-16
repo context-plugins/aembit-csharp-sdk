@@ -56,6 +56,35 @@ public sealed class ServerWorkload
             cancellationToken);
 
     /// <summary>
+    /// Delete a Server Workload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteServerWorkloadError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Server Workload identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteServerWorkloadError>> DeleteServerWorkloadAsResult(DeleteServerWorkloadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/server-workloads/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteServerWorkloadError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Server Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +112,32 @@ public sealed class ServerWorkload
             cancellationToken);
 
     /// <summary>
+    /// Get a Server Workload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ServerWorkloadExternalDto"/> of <see cref="GetServerWorkloadError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Server Workload identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ServerWorkloadExternalDto, GetServerWorkloadError>> GetServerWorkloadAsResult(GetServerWorkloadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/server-workloads/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ServerWorkloadExternalDto>(),
+            GetServerWorkloadError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Server Workloads
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +152,38 @@ public sealed class ServerWorkload
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/server-workloads"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ServerWorkloadListDto>(),
+            GetServerWorkloadsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Server Workloads
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ServerWorkloadListDto"/> of <see cref="GetServerWorkloadsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Server Workloads.
+    /// </remarks>
+    public Task<ApiResult<ServerWorkloadListDto, GetServerWorkloadsError>> GetServerWorkloadsAsResult(GetServerWorkloadsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/server-workloads"),
             [],
             [
@@ -146,6 +233,35 @@ public sealed class ServerWorkload
             cancellationToken);
 
     /// <summary>
+    /// Patch a Server Workload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ServerWorkloadExternalDto"/> of <see cref="PatchServerWorkloadError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Server Workload.
+    /// </remarks>
+    public Task<ApiResult<ServerWorkloadExternalDto, PatchServerWorkloadError>> PatchServerWorkloadAsResult(PatchServerWorkloadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/server-workloads/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ServerWorkloadExternalDto>(),
+            PatchServerWorkloadError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a Server Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +292,35 @@ public sealed class ServerWorkload
             cancellationToken);
 
     /// <summary>
+    /// Create a Server Workload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ServerWorkloadExternalDto"/> of <see cref="PostServerWorkloadError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Server Workload.
+    /// </remarks>
+    public Task<ApiResult<ServerWorkloadExternalDto, PostServerWorkloadError>> PostServerWorkloadAsResult(PostServerWorkloadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/server-workloads"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ServerWorkloadExternalDto>(),
+            PostServerWorkloadError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Server Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -190,6 +335,35 @@ public sealed class ServerWorkload
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/server-workloads"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ServerWorkloadExternalDto>(),
+            PutServerWorkloadError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Server Workload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ServerWorkloadExternalDto"/> of <see cref="PutServerWorkloadError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Server Workload.
+    /// </remarks>
+    public Task<ApiResult<ServerWorkloadExternalDto, PutServerWorkloadError>> PutServerWorkloadAsResult(PutServerWorkloadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/server-workloads"),
             [],
             [],

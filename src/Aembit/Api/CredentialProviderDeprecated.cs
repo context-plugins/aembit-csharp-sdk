@@ -56,6 +56,35 @@ public sealed class CredentialProviderDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Delete a Credential Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteCredentialProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Credential Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteCredentialProviderError>> DeleteCredentialProviderAsResult(DeleteCredentialProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-providers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteCredentialProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +99,32 @@ public sealed class CredentialProviderDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/credential-providers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CredentialProviderUidto>(),
+            GetCredentialProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a Credential Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CredentialProviderUidto"/> of <see cref="GetCredentialProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Credential Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<CredentialProviderUidto, GetCredentialProviderError>> GetCredentialProviderAsResult(GetCredentialProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/credential-providers/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -110,6 +165,32 @@ public sealed class CredentialProviderDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Get a Credential Provider Authorization URL
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="GetCredentialProviderAuthorizationError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Credential Provider Authorization URL identified by the Credential Provider ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, GetCredentialProviderAuthorizationError>> GetCredentialProviderAuthorizationAsResult(GetCredentialProviderAuthorizationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-providers/{id}/authorize"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            GetCredentialProviderAuthorizationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Verify the Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -137,6 +218,32 @@ public sealed class CredentialProviderDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Verify the Credential Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GenericResponseDto"/> of <see cref="GetCredentialProviderVerificationError"/> instance.</returns>
+    /// <remarks>
+    /// Verify the Credential Provider will successfully return a credential.
+    /// </remarks>
+    public Task<ApiResult<GenericResponseDto, GetCredentialProviderVerificationError>> GetCredentialProviderVerificationAsResult(GetCredentialProviderVerificationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-providers/{id}/verification"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GenericResponseDto>(),
+            GetCredentialProviderVerificationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Credential Providers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -151,6 +258,38 @@ public sealed class CredentialProviderDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/credential-providers"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CredentialProviderUidtoCredentialProviderListDto>(),
+            GetCredentialProvidersError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Credential Providers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CredentialProviderUidtoCredentialProviderListDto"/> of <see cref="GetCredentialProvidersError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Credential Providers.
+    /// </remarks>
+    public Task<ApiResult<CredentialProviderUidtoCredentialProviderListDto, GetCredentialProvidersError>> GetCredentialProvidersAsResult(GetCredentialProvidersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/credential-providers"),
             [],
             [
@@ -200,6 +339,35 @@ public sealed class CredentialProviderDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Patch a Credential Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CredentialProviderUidto"/> of <see cref="PatchCredentialProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Credential Provider.
+    /// </remarks>
+    public Task<ApiResult<CredentialProviderUidto, PatchCredentialProviderError>> PatchCredentialProviderAsResult(PatchCredentialProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-providers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CredentialProviderUidto>(),
+            PatchCredentialProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -230,6 +398,35 @@ public sealed class CredentialProviderDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Create a Credential Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CredentialProviderUidto"/> of <see cref="PostCredentialProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Credential Provider.
+    /// </remarks>
+    public Task<ApiResult<CredentialProviderUidto, PostCredentialProviderError>> PostCredentialProviderAsResult(PostCredentialProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-providers"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CredentialProviderUidto>(),
+            PostCredentialProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -244,6 +441,35 @@ public sealed class CredentialProviderDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/credential-providers"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CredentialProviderUidto>(),
+            PutCredentialProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Credential Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CredentialProviderUidto"/> of <see cref="PutCredentialProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Credential Provider.
+    /// </remarks>
+    public Task<ApiResult<CredentialProviderUidto, PutCredentialProviderError>> PutCredentialProviderAsResult(PutCredentialProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/credential-providers"),
             [],
             [],

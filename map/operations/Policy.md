@@ -10,6 +10,7 @@ Accessor: `client.Policy` · Source: `src/Aembit/Api/Policy.cs` · 2 operations
 
 - **Signature**: `GetComplianceSettings2(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<SettingDto>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SettingDto>, GetComplianceSettings2Error>> GetComplianceSettings2AsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetComplianceSettings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,6 +24,7 @@ Accessor: `client.Policy` · Source: `src/Aembit/Api/Policy.cs` · 2 operations
 
 - **Signature**: `UpdateComplianceSetting2(UpdateComplianceSetting2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SettingDto`
+- **Result**: `Task<ApiResult<SettingDto, UpdateComplianceSetting2Error>> UpdateComplianceSetting2AsResult(UpdateComplianceSetting2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateComplianceSetting2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

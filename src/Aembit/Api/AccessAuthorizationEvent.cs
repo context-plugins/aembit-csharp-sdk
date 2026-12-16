@@ -53,6 +53,32 @@ public sealed class AccessAuthorizationEvent
             cancellationToken);
 
     /// <summary>
+    /// Get an Access Authorization Event
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AuthorizationEventDto"/> of <see cref="GetAccessAuthorizationEventError"/> instance.</returns>
+    /// <remarks>
+    /// Get an Access Authorization Event identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AuthorizationEventDto, GetAccessAuthorizationEventError>> GetAccessAuthorizationEventAsResult(GetAccessAuthorizationEventRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/authorization-events/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AuthorizationEventDto>(),
+            GetAccessAuthorizationEventError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Access Authorization Events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,43 @@ public sealed class AccessAuthorizationEvent
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/authorization-events"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("order", request.Order),
+                new Param("search", request.Search),
+                new Param("span-last-minutes", request.SpanLastMinutes),
+                new Param("span-last-hours", request.SpanLastHours),
+                new Param("start-date", request.StartDate?.ToIso8601()),
+                new Param("end-date", request.EndDate?.ToIso8601()),
+                new Param("severity", request.Severity),
+                new Param("event-type", request.EventType),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AuthorizationEventListDto>(),
+            GetAccessAuthorizationEventsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Access Authorization Events
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AuthorizationEventListDto"/> of <see cref="GetAccessAuthorizationEventsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Access Authorization Events.
+    /// </remarks>
+    public Task<ApiResult<AuthorizationEventListDto, GetAccessAuthorizationEventsError>> GetAccessAuthorizationEventsAsResult(GetAccessAuthorizationEventsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/authorization-events"),
             [],
             [

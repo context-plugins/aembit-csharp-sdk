@@ -55,6 +55,32 @@ public sealed class CredentialProviderIntegration
             cancellationToken);
 
     /// <summary>
+    /// Delete a Credential Provider Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteCredentialProviderIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Credential Provider Integration identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteCredentialProviderIntegrationError>> DeleteCredentialProviderIntegrationAsResult(DeleteCredentialProviderIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteCredentialProviderIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -82,6 +108,32 @@ public sealed class CredentialProviderIntegration
             cancellationToken);
 
     /// <summary>
+    /// Get a Credential Provider Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> of <see cref="GetCredentialProviderIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Credential Provider Integration identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ApiV1CredentialIntegrationsResponse, GetCredentialProviderIntegrationError>> GetCredentialProviderIntegrationAsResult(GetCredentialProviderIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiV1CredentialIntegrationsResponse>(),
+            GetCredentialProviderIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a list of Credential Provider Integrations by type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -96,6 +148,32 @@ public sealed class CredentialProviderIntegration
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/credential-integrations/list/{type}"),
+            [new TemplateParam("type", request.Type)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<GuidStringKeyValuePairDto>>(),
+            GetCredentialProviderIntegrationListError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a list of Credential Provider Integrations by type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GuidStringKeyValuePairDto"/> of <see cref="GetCredentialProviderIntegrationListError"/> instance.</returns>
+    /// <remarks>
+    /// Get a list of Credential Provider Integrations by type. The most common usage is to populate a dropdown or selection list in the UI.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<GuidStringKeyValuePairDto>, GetCredentialProviderIntegrationListError>> GetCredentialProviderIntegrationListAsResult(GetCredentialProviderIntegrationListRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/credential-integrations/list/{type}"),
             [new TemplateParam("type", request.Type)],
             [],
@@ -142,6 +220,38 @@ public sealed class CredentialProviderIntegration
             cancellationToken);
 
     /// <summary>
+    /// Get a page of Credential Provider Integrations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListCredentialProviderIntegrationDtoListDto"/> of <see cref="GetCredentialProviderIntegrationsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Credential Provider Integrations.
+    /// </remarks>
+    public Task<ApiResult<ListCredentialProviderIntegrationDtoListDto, GetCredentialProviderIntegrationsError>> GetCredentialProviderIntegrationsAsResult(GetCredentialProviderIntegrationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-integrations"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListCredentialProviderIntegrationDtoListDto>(),
+            GetCredentialProviderIntegrationsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -156,6 +266,32 @@ public sealed class CredentialProviderIntegration
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/credential-integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1CredentialIntegrationsResponse>(),
+            PatchCredentialProviderIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Patch a Credential Provider Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> of <see cref="PatchCredentialProviderIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Credential Provider Integration identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ApiV1CredentialIntegrationsResponse, PatchCredentialProviderIntegrationError>> PatchCredentialProviderIntegrationAsResult(PatchCredentialProviderIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/credential-integrations/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -196,6 +332,32 @@ public sealed class CredentialProviderIntegration
             cancellationToken);
 
     /// <summary>
+    /// Create a Credential Provider Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> of <see cref="PostCredentialProviderIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Credential Provider Integration.
+    /// </remarks>
+    public Task<ApiResult<ApiV1CredentialIntegrationsResponse, PostCredentialProviderIntegrationError>> PostCredentialProviderIntegrationAsResult(PostCredentialProviderIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/credential-integrations"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1CredentialIntegrationsResponse>(),
+            PostCredentialProviderIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -210,6 +372,32 @@ public sealed class CredentialProviderIntegration
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/credential-integrations"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1CredentialIntegrationsResponse>(),
+            PutCredentialProviderIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Credential Provider Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> of <see cref="PutCredentialProviderIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Credential Provider Integration.
+    /// </remarks>
+    public Task<ApiResult<ApiV1CredentialIntegrationsResponse, PutCredentialProviderIntegrationError>> PutCredentialProviderIntegrationAsResult(PutCredentialProviderIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/credential-integrations"),
             [],
             [],

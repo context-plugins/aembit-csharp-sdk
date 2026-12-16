@@ -55,4 +55,33 @@ public sealed class Credentials
             _auth.EdgeApiAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get credentials for a Client Workload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CredentialsResponse"/> of <see cref="EdgeApiGetCredentialsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves credentials for a Client Workload based on configured Access Policies
+    /// </remarks>
+    public Task<ApiResult<CredentialsResponse, EdgeApiGetCredentialsError>> EdgeApiGetCredentialsAsResult(EdgeApiGetCredentialsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/edge/v1/credentials"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CredentialsResponse>(),
+            EdgeApiGetCredentialsError.Response,
+            _auth.EdgeApiAuth,
+            requestOptions,
+            cancellationToken);
 }

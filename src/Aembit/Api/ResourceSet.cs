@@ -53,6 +53,32 @@ public sealed class ResourceSet
             cancellationToken);
 
     /// <summary>
+    /// Delete a Resource Set
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteResourceSetIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Resource Set identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteResourceSetIntegrationError>> DeleteResourceSetIntegrationAsResult(DeleteResourceSetIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/resource-sets/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteResourceSetIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class ResourceSet
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/resource-sets/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ResourceSetDto>(),
+            GetResourceSetError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a Resource Set
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResourceSetDto"/> of <see cref="GetResourceSetError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Resource Set identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ResourceSetDto, GetResourceSetError>> GetResourceSetAsResult(GetResourceSetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/resource-sets/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -113,6 +165,38 @@ public sealed class ResourceSet
             cancellationToken);
 
     /// <summary>
+    /// Get a page of Resource Sets
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResourceSetDtoListDto"/> of <see cref="GetResourceSetsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Resource Sets.
+    /// </remarks>
+    public Task<ApiResult<ResourceSetDtoListDto, GetResourceSetsError>> GetResourceSetsAsResult(GetResourceSetsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/resource-sets"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ResourceSetDtoListDto>(),
+            GetResourceSetsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -127,6 +211,32 @@ public sealed class ResourceSet
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/resource-sets/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ResourceSetDto>(),
+            PatchResourceSetError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Patch a Resource Set
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResourceSetDto"/> of <see cref="PatchResourceSetError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Resource Set identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ResourceSetDto, PatchResourceSetError>> PatchResourceSetAsResult(PatchResourceSetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/resource-sets/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -167,6 +277,32 @@ public sealed class ResourceSet
             cancellationToken);
 
     /// <summary>
+    /// Create a Resource Set
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResourceSetDto"/> of <see cref="PostResourceSetError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Resource Set.
+    /// </remarks>
+    public Task<ApiResult<ResourceSetDto, PostResourceSetError>> PostResourceSetAsResult(PostResourceSetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/resource-sets"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ResourceSetDto>(),
+            PostResourceSetError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -181,6 +317,32 @@ public sealed class ResourceSet
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/resource-sets"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ResourceSetDto>(),
+            PutResourceSetError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Resource Set
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResourceSetDto"/> of <see cref="PutResourceSetError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Resource Set.
+    /// </remarks>
+    public Task<ApiResult<ResourceSetDto, PutResourceSetError>> PutResourceSetAsResult(PutResourceSetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/resource-sets"),
             [],
             [],

@@ -51,4 +51,30 @@ public sealed class MfaSignOnPolicy
             AuthScheme.None,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Update a MFA SignOn Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MfaSignInPolicyDto"/> of <see cref="PutMfaSignonPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Update a MFA SignOn Policy.
+    /// </remarks>
+    public Task<ApiResult<MfaSignInPolicyDto, PutMfaSignonPolicyError>> PutMfaSignonPolicyAsResult(PutMfaSignonPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/signin-policies/mfa"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<MfaSignInPolicyDto>(),
+            PutMfaSignonPolicyError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
 }

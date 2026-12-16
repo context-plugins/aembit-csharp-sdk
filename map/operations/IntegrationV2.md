@@ -11,6 +11,7 @@ Accessor: `client.IntegrationV2` · Source: `src/Aembit/Api/IntegrationV2.cs` ·
 - **Signature**: `DeleteIntegration2(DeleteIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteIntegration2Error>> DeleteIntegration2AsResult(DeleteIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIntegration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.IntegrationV2` · Source: `src/Aembit/Api/IntegrationV2.cs` ·
 - **Signature**: `GetIntegration2(GetIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV2IntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV2IntegrationsResponse, GetIntegration2Error>> GetIntegration2AsResult(GetIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIntegration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.IntegrationV2` · Source: `src/Aembit/Api/IntegrationV2.cs` ·
 - **Signature**: `GetIntegrations2(GetIntegrations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`
 - **Returns**: `IntegrationV2DtoIntegrationListDto`
+- **Result**: `Task<ApiResult<IntegrationV2DtoIntegrationListDto, GetIntegrations2Error>> GetIntegrations2AsResult(GetIntegrations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIntegrations2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.IntegrationV2` · Source: `src/Aembit/Api/IntegrationV2.cs` ·
 - **Signature**: `PatchIntegration2(PatchIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV2IntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV2IntegrationsResponse, PatchIntegration2Error>> PatchIntegration2AsResult(PatchIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchIntegration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.IntegrationV2` · Source: `src/Aembit/Api/IntegrationV2.cs` ·
 
 - **Signature**: `PostIntegration2(PostIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV2IntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV2IntegrationsResponse, PostIntegration2Error>> PostIntegration2AsResult(PostIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostIntegration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.IntegrationV2` · Source: `src/Aembit/Api/IntegrationV2.cs` ·
 
 - **Signature**: `PutIntegration2(PutIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV2IntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV2IntegrationsResponse, PutIntegration2Error>> PutIntegration2AsResult(PutIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutIntegration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

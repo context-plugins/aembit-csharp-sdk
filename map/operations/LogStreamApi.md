@@ -11,6 +11,7 @@ Accessor: `client.LogStreamApi` · Source: `src/Aembit/Api/LogStreamApi.cs` · 6
 - **Signature**: `DeleteLogStream(DeleteLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteLogStreamError>> DeleteLogStreamAsResult(DeleteLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLogStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.LogStreamApi` · Source: `src/Aembit/Api/LogStreamApi.cs` · 6
 - **Signature**: `GetLogStream(GetLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1LogStreamsResponse`
+- **Result**: `Task<ApiResult<ApiV1LogStreamsResponse, GetLogStreamError>> GetLogStreamAsResult(GetLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLogStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.LogStreamApi` · Source: `src/Aembit/Api/LogStreamApi.cs` · 6
 - **Signature**: `GetLogStreams(GetLogStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`
 - **Returns**: `LogStreamListDto`
+- **Result**: `Task<ApiResult<LogStreamListDto, GetLogStreamsError>> GetLogStreamsAsResult(GetLogStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLogStreamsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.LogStreamApi` · Source: `src/Aembit/Api/LogStreamApi.cs` · 6
 - **Signature**: `PatchLogStream(PatchLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1LogStreamsResponse`
+- **Result**: `Task<ApiResult<ApiV1LogStreamsResponse, PatchLogStreamError>> PatchLogStreamAsResult(PatchLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchLogStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.LogStreamApi` · Source: `src/Aembit/Api/LogStreamApi.cs` · 6
 
 - **Signature**: `PostLogStream(PostLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1LogStreamsResponse`
+- **Result**: `Task<ApiResult<ApiV1LogStreamsResponse, PostLogStreamError>> PostLogStreamAsResult(PostLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostLogStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.LogStreamApi` · Source: `src/Aembit/Api/LogStreamApi.cs` · 6
 
 - **Signature**: `PutLogStream(PutLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1LogStreamsResponse`
+- **Result**: `Task<ApiResult<ApiV1LogStreamsResponse, PutLogStreamError>> PutLogStreamAsResult(PutLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutLogStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -53,6 +53,32 @@ public sealed class DiscoveryIntegration
             cancellationToken);
 
     /// <summary>
+    /// Delete an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteDiscoveryIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Delete an Integration as identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteDiscoveryIntegrationError>> DeleteDiscoveryIntegrationAsResult(DeleteDiscoveryIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/discovery-integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteDiscoveryIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class DiscoveryIntegration
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/discovery-integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DiscoveryIntegrationDto>(),
+            GetDiscoveryIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DiscoveryIntegrationDto"/> of <see cref="GetDiscoveryIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Get an Integration.
+    /// </remarks>
+    public Task<ApiResult<DiscoveryIntegrationDto, GetDiscoveryIntegrationError>> GetDiscoveryIntegrationAsResult(GetDiscoveryIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/discovery-integrations/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -112,6 +164,37 @@ public sealed class DiscoveryIntegration
             cancellationToken);
 
     /// <summary>
+    /// Get a page of Integrations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DiscoveryIntegrationListDto"/> of <see cref="GetDiscoveryIntegrationsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Integrations.
+    /// </remarks>
+    public Task<ApiResult<DiscoveryIntegrationListDto, GetDiscoveryIntegrationsError>> GetDiscoveryIntegrationsAsResult(GetDiscoveryIntegrationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/discovery-integrations"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DiscoveryIntegrationListDto>(),
+            GetDiscoveryIntegrationsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -126,6 +209,32 @@ public sealed class DiscoveryIntegration
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/discovery-integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DiscoveryIntegrationDto>(),
+            PatchDiscoveryIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Patch an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DiscoveryIntegrationDto"/> of <see cref="PatchDiscoveryIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Patch an Integration as identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<DiscoveryIntegrationDto, PatchDiscoveryIntegrationError>> PatchDiscoveryIntegrationAsResult(PatchDiscoveryIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/discovery-integrations/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -166,6 +275,32 @@ public sealed class DiscoveryIntegration
             cancellationToken);
 
     /// <summary>
+    /// Create an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DiscoveryIntegrationDto"/> of <see cref="PostDiscoveryIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Create an Integration.
+    /// </remarks>
+    public Task<ApiResult<DiscoveryIntegrationDto, PostDiscoveryIntegrationError>> PostDiscoveryIntegrationAsResult(PostDiscoveryIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/discovery-integrations"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DiscoveryIntegrationDto>(),
+            PostDiscoveryIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -180,6 +315,32 @@ public sealed class DiscoveryIntegration
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/discovery-integrations"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DiscoveryIntegrationDto>(),
+            PutDiscoveryIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DiscoveryIntegrationDto"/> of <see cref="PutDiscoveryIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Update an Integration.
+    /// </remarks>
+    public Task<ApiResult<DiscoveryIntegrationDto, PutDiscoveryIntegrationError>> PutDiscoveryIntegrationAsResult(PutDiscoveryIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/discovery-integrations"),
             [],
             [],

@@ -54,6 +54,32 @@ public sealed class LogStreamApi
             cancellationToken);
 
     /// <summary>
+    /// Delete a Log Stream
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteLogStreamError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Log Stream identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteLogStreamError>> DeleteLogStreamAsResult(DeleteLogStreamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/log-streams/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteLogStreamError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class LogStreamApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/log-streams/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiV1LogStreamsResponse>(),
+            GetLogStreamError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a Log Stream
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1LogStreamsResponse"/> of <see cref="GetLogStreamError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Log Stream identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ApiV1LogStreamsResponse, GetLogStreamError>> GetLogStreamAsResult(GetLogStreamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/log-streams/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -113,6 +165,37 @@ public sealed class LogStreamApi
             cancellationToken);
 
     /// <summary>
+    /// Get a page of Log Streams
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="LogStreamListDto"/> of <see cref="GetLogStreamsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Log Streams.
+    /// </remarks>
+    public Task<ApiResult<LogStreamListDto, GetLogStreamsError>> GetLogStreamsAsResult(GetLogStreamsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/log-streams"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<LogStreamListDto>(),
+            GetLogStreamsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -127,6 +210,32 @@ public sealed class LogStreamApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/log-streams/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1LogStreamsResponse>(),
+            PatchLogStreamError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Patch a Log Stream
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1LogStreamsResponse"/> of <see cref="PatchLogStreamError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Log Stream identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<ApiV1LogStreamsResponse, PatchLogStreamError>> PatchLogStreamAsResult(PatchLogStreamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/log-streams/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -167,6 +276,32 @@ public sealed class LogStreamApi
             cancellationToken);
 
     /// <summary>
+    /// Create a Log Stream
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1LogStreamsResponse"/> of <see cref="PostLogStreamError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Log Stream.
+    /// </remarks>
+    public Task<ApiResult<ApiV1LogStreamsResponse, PostLogStreamError>> PostLogStreamAsResult(PostLogStreamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/log-streams"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1LogStreamsResponse>(),
+            PostLogStreamError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -181,6 +316,32 @@ public sealed class LogStreamApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/log-streams"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiV1LogStreamsResponse>(),
+            PutLogStreamError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Log Stream
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiV1LogStreamsResponse"/> of <see cref="PutLogStreamError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Log Stream.
+    /// </remarks>
+    public Task<ApiResult<ApiV1LogStreamsResponse, PutLogStreamError>> PutLogStreamAsResult(PutLogStreamRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/log-streams"),
             [],
             [],

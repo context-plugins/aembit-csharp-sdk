@@ -11,6 +11,7 @@ Accessor: `client.AuditLog` · Source: `src/Aembit/Api/AuditLog.cs` · 2 operati
 - **Signature**: `GetAuditLog(GetAuditLogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `AuditLogDto`
+- **Result**: `Task<ApiResult<AuditLogDto, GetAuditLogError>> GetAuditLogAsResult(GetAuditLogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAuditLogError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.AuditLog` · Source: `src/Aembit/Api/AuditLog.cs` · 2 operati
 - **Signature**: `GetAuditLogs(GetAuditLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `order` ← `Order`, `search` ← `Search`, `span-last-minutes` ← `SpanLastMinutes`, `span-last-days` ← `SpanLastDays`, `start-date` ← `StartDate`, `end-date` ← `EndDate`, `category` ← `Category`, `severity` ← `Severity`
 - **Returns**: `AuditLogListDto`
+- **Result**: `Task<ApiResult<AuditLogListDto, GetAuditLogsError>> GetAuditLogsAsResult(GetAuditLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAuditLogsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

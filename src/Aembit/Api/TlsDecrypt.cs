@@ -5,6 +5,7 @@ using Aembit.Core;
 using Aembit.Core.Authentication;
 using Aembit.Core.ErrorResponse;
 using Aembit.Core.Exceptions;
+using Aembit.Core.Models;
 using Aembit.Core.Request;
 using Aembit.Core.Response;
 
@@ -33,6 +34,30 @@ public sealed class TlsDecrypt
     /// </remarks>
     public Task RootCa(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/root-ca"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Download Tenant Root CA Certificate
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Download the Tenant Root CA Certificate. This CA Certificate can be used for TLS verification when utilizing the Aembit TLS Decrypt feature.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, RawError>> RootCaAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/root-ca"),
             [],
             [],

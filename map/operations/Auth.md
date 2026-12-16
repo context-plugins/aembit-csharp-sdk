@@ -10,6 +10,7 @@ Accessor: `client.Auth` · Source: `src/Aembit/Api/Auth.cs` · 1 operation
 
 - **Signature**: `EdgeApiAuth(EdgeApiAuthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TokenDto`
+- **Result**: `Task<ApiResult<TokenDto, EdgeApiAuthError>> EdgeApiAuthAsResult(EdgeApiAuthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EdgeApiAuthError>` — **Case A (typed)**
 - **Error accessors**: `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

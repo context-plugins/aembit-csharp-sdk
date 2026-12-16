@@ -10,6 +10,7 @@ Accessor: `client.MfaSignOnPolicy` · Source: `src/Aembit/Api/MfaSignOnPolicy.cs
 
 - **Signature**: `PutMfaSignonPolicy(PutMfaSignonPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `MfaSignInPolicyDto`
+- **Result**: `Task<ApiResult<MfaSignInPolicyDto, PutMfaSignonPolicyError>> PutMfaSignonPolicyAsResult(PutMfaSignonPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutMfaSignonPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

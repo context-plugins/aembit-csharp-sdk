@@ -10,6 +10,7 @@ Accessor: `client.Health` · Source: `src/Aembit/Api/Health.cs` · 1 operation
 
 - **Signature**: `GetHealth(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `HealthDto`
+- **Result**: `Task<ApiResult<HealthDto, RawError>> GetHealthAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

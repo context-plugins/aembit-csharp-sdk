@@ -56,6 +56,35 @@ public sealed class TrustProvider
             cancellationToken);
 
     /// <summary>
+    /// Delete a Trust Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteTrustProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Trust Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteTrustProviderError>> DeleteTrustProviderAsResult(DeleteTrustProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/trust-providers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteTrustProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Trust Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +112,32 @@ public sealed class TrustProvider
             cancellationToken);
 
     /// <summary>
+    /// Get a Trust Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderDto"/> of <see cref="GetTrustProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Trust Provider identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderDto, GetTrustProviderError>> GetTrustProviderAsResult(GetTrustProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/trust-providers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TrustProviderDto>(),
+            GetTrustProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Trust Providers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +152,39 @@ public sealed class TrustProvider
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/trust-providers"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+                new Param("active", request.Active),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TrustProviderListDto>(),
+            GetTrustProvidersError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Trust Providers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderListDto"/> of <see cref="GetTrustProvidersError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Trust Providers.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderListDto, GetTrustProvidersError>> GetTrustProvidersAsResult(GetTrustProvidersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/trust-providers"),
             [],
             [
@@ -147,6 +235,35 @@ public sealed class TrustProvider
             cancellationToken);
 
     /// <summary>
+    /// Patch a Trust Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderDto"/> of <see cref="PatchTrustProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a Trust Provider.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderDto, PatchTrustProviderError>> PatchTrustProviderAsResult(PatchTrustProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/trust-providers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TrustProviderDto>(),
+            PatchTrustProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a Trust Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -177,6 +294,35 @@ public sealed class TrustProvider
             cancellationToken);
 
     /// <summary>
+    /// Create a Trust Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderDto"/> of <see cref="PostTrustProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Trust Provider.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderDto, PostTrustProviderError>> PostTrustProviderAsResult(PostTrustProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/trust-providers"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TrustProviderDto>(),
+            PostTrustProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a Trust Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -191,6 +337,35 @@ public sealed class TrustProvider
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/trust-providers"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TrustProviderDto>(),
+            PutTrustProviderError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a Trust Provider
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderDto"/> of <see cref="PutTrustProviderError"/> instance.</returns>
+    /// <remarks>
+    /// Update a Trust Provider.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderDto, PutTrustProviderError>> PutTrustProviderAsResult(PutTrustProviderRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/trust-providers"),
             [],
             [],

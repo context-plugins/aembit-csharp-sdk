@@ -11,6 +11,7 @@ Accessor: `client.DiscoveryServerWorkloadDraft` · Source: `src/Aembit/Api/Disco
 - **Signature**: `GetApiAlphaServerWorkloadDraftsById(GetApiAlphaServerWorkloadDraftsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> GetApiAlphaServerWorkloadDraftsByIdAsResult(GetApiAlphaServerWorkloadDraftsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -53,6 +53,32 @@ public sealed class AuditLog
             cancellationToken);
 
     /// <summary>
+    /// Get an Audit Log event
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AuditLogDto"/> of <see cref="GetAuditLogError"/> instance.</returns>
+    /// <remarks>
+    /// Get an Audit Log event identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AuditLogDto, GetAuditLogError>> GetAuditLogAsResult(GetAuditLogRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/audit-logs/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AuditLogDto>(),
+            GetAuditLogError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Audit Log events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,43 @@ public sealed class AuditLog
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/audit-logs"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("order", request.Order),
+                new Param("search", request.Search),
+                new Param("span-last-minutes", request.SpanLastMinutes),
+                new Param("span-last-days", request.SpanLastDays),
+                new Param("start-date", request.StartDate?.ToIso8601()),
+                new Param("end-date", request.EndDate?.ToIso8601()),
+                new Param("category", request.Category),
+                new Param("severity", request.Severity),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AuditLogListDto>(),
+            GetAuditLogsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Audit Log events
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AuditLogListDto"/> of <see cref="GetAuditLogsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Audit Log events.
+    /// </remarks>
+    public Task<ApiResult<AuditLogListDto, GetAuditLogsError>> GetAuditLogsAsResult(GetAuditLogsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/audit-logs"),
             [],
             [

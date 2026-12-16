@@ -56,6 +56,35 @@ public sealed class IntegrationApi
             cancellationToken);
 
     /// <summary>
+    /// Delete an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Delete an Integration as identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteIntegrationError>> DeleteIntegrationAsResult(DeleteIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +112,32 @@ public sealed class IntegrationApi
             cancellationToken);
 
     /// <summary>
+    /// Get an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IntegrationDto"/> of <see cref="GetIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Get an Integration.
+    /// </remarks>
+    public Task<ApiResult<IntegrationDto, GetIntegrationError>> GetIntegrationAsResult(GetIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IntegrationDto>(),
+            GetIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Integrations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +152,37 @@ public sealed class IntegrationApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/integrations"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IntegrationDtoIntegrationListDto>(),
+            GetIntegrationsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Integrations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IntegrationDtoIntegrationListDto"/> of <see cref="GetIntegrationsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Integrations.
+    /// </remarks>
+    public Task<ApiResult<IntegrationDtoIntegrationListDto, GetIntegrationsError>> GetIntegrationsAsResult(GetIntegrationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/integrations"),
             [],
             [
@@ -145,6 +231,35 @@ public sealed class IntegrationApi
             cancellationToken);
 
     /// <summary>
+    /// Patch an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IntegrationDto"/> of <see cref="PatchIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Patch an Integration as identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<IntegrationDto, PatchIntegrationError>> PatchIntegrationAsResult(PatchIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/integrations/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IntegrationDto>(),
+            PatchIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -175,6 +290,35 @@ public sealed class IntegrationApi
             cancellationToken);
 
     /// <summary>
+    /// Create an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IntegrationDto"/> of <see cref="PostIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Create an Integration.
+    /// </remarks>
+    public Task<ApiResult<IntegrationDto, PostIntegrationError>> PostIntegrationAsResult(PostIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/integrations"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IntegrationDto>(),
+            PostIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -189,6 +333,35 @@ public sealed class IntegrationApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/integrations"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IntegrationDto>(),
+            PutIntegrationError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update an Integration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IntegrationDto"/> of <see cref="PutIntegrationError"/> instance.</returns>
+    /// <remarks>
+    /// Update an Integration.
+    /// </remarks>
+    public Task<ApiResult<IntegrationDto, PutIntegrationError>> PutIntegrationAsResult(PutIntegrationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/integrations"),
             [],
             [],

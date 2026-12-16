@@ -11,6 +11,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 - **Signature**: `DeleteClientWorkload(DeleteClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteClientWorkloadError>> DeleteClientWorkloadAsResult(DeleteClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteClientWorkloadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -24,6 +25,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 
 - **Signature**: `GetClientIdentifiers(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<ClientIdentifierExternalDto>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ClientIdentifierExternalDto>, GetClientIdentifiersError>> GetClientIdentifiersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetClientIdentifiersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -37,6 +39,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 - **Signature**: `GetClientWorkload(GetClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ClientWorkloadExternalDto`
+- **Result**: `Task<ApiResult<ClientWorkloadExternalDto, GetClientWorkloadError>> GetClientWorkloadAsResult(GetClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetClientWorkloadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +55,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 - **Signature**: `GetClientWorkloads(GetClientWorkloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `ClientWorkloadListDto`
+- **Result**: `Task<ApiResult<ClientWorkloadListDto, GetClientWorkloadsError>> GetClientWorkloadsAsResult(GetClientWorkloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetClientWorkloadsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +71,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 - **Signature**: `PatchClientWorkload(PatchClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ClientWorkloadExternalDto`
+- **Result**: `Task<ApiResult<ClientWorkloadExternalDto, PatchClientWorkloadError>> PatchClientWorkloadAsResult(PatchClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchClientWorkloadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +87,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 
 - **Signature**: `PostClientWorkload(PostClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ClientWorkloadExternalDto`
+- **Result**: `Task<ApiResult<ClientWorkloadExternalDto, PostClientWorkloadError>> PostClientWorkloadAsResult(PostClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostClientWorkloadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +102,7 @@ Accessor: `client.ClientWorkload` · Source: `src/Aembit/Api/ClientWorkload.cs` 
 
 - **Signature**: `PutClientWorkload(PutClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ClientWorkloadExternalDto`
+- **Result**: `Task<ApiResult<ClientWorkloadExternalDto, PutClientWorkloadError>> PutClientWorkloadAsResult(PutClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutClientWorkloadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.AccessAuthorizationEvent` · Source: `src/Aembit/Api/AccessAut
 - **Signature**: `GetAccessAuthorizationEvent(GetAccessAuthorizationEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `AuthorizationEventDto`
+- **Result**: `Task<ApiResult<AuthorizationEventDto, GetAccessAuthorizationEventError>> GetAccessAuthorizationEventAsResult(GetAccessAuthorizationEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessAuthorizationEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.AccessAuthorizationEvent` · Source: `src/Aembit/Api/AccessAut
 - **Signature**: `GetAccessAuthorizationEvents(GetAccessAuthorizationEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `order` ← `Order`, `search` ← `Search`, `span-last-minutes` ← `SpanLastMinutes`, `span-last-hours` ← `SpanLastHours`, `start-date` ← `StartDate`, `end-date` ← `EndDate`, `severity` ← `Severity`, `event-type` ← `EventType`
 - **Returns**: `AuthorizationEventListDto`
+- **Result**: `Task<ApiResult<AuthorizationEventListDto, GetAccessAuthorizationEventsError>> GetAccessAuthorizationEventsAsResult(GetAccessAuthorizationEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessAuthorizationEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

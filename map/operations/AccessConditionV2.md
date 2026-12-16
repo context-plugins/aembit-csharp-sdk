@@ -11,6 +11,7 @@ Accessor: `client.AccessConditionV2` · Source: `src/Aembit/Api/AccessConditionV
 - **Signature**: `DeleteAccessCondition2(DeleteAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAccessCondition2Error>> DeleteAccessCondition2AsResult(DeleteAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccessCondition2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.AccessConditionV2` · Source: `src/Aembit/Api/AccessConditionV
 - **Signature**: `GetAccessCondition2(GetAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV2AccessConditionsResponse`
+- **Result**: `Task<ApiResult<ApiV2AccessConditionsResponse, GetAccessCondition2Error>> GetAccessCondition2AsResult(GetAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessCondition2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.AccessConditionV2` · Source: `src/Aembit/Api/AccessConditionV
 - **Signature**: `GetAccessConditions2(GetAccessConditions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `AccessConditionV2DtoAccessConditionListDto`
+- **Result**: `Task<ApiResult<AccessConditionV2DtoAccessConditionListDto, GetAccessConditions2Error>> GetAccessConditions2AsResult(GetAccessConditions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessConditions2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.AccessConditionV2` · Source: `src/Aembit/Api/AccessConditionV
 - **Signature**: `PatchAccessCondition2(PatchAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV2AccessConditionsResponse`
+- **Result**: `Task<ApiResult<ApiV2AccessConditionsResponse, PatchAccessCondition2Error>> PatchAccessCondition2AsResult(PatchAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchAccessCondition2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.AccessConditionV2` · Source: `src/Aembit/Api/AccessConditionV
 
 - **Signature**: `PostAccessCondition2(PostAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV2AccessConditionsResponse`
+- **Result**: `Task<ApiResult<ApiV2AccessConditionsResponse, PostAccessCondition2Error>> PostAccessCondition2AsResult(PostAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostAccessCondition2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.AccessConditionV2` · Source: `src/Aembit/Api/AccessConditionV
 
 - **Signature**: `PutAccessCondition2(PutAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV2AccessConditionsResponse`
+- **Result**: `Task<ApiResult<ApiV2AccessConditionsResponse, PutAccessCondition2Error>> PutAccessCondition2AsResult(PutAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAccessCondition2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

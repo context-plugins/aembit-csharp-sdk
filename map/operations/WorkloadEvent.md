@@ -11,6 +11,7 @@ Accessor: `client.WorkloadEvent` · Source: `src/Aembit/Api/WorkloadEvent.cs` ·
 - **Signature**: `GetWorkloadEvent(GetWorkloadEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `EventDto`
+- **Result**: `Task<ApiResult<EventDto, GetWorkloadEventError>> GetWorkloadEventAsResult(GetWorkloadEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkloadEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.WorkloadEvent` · Source: `src/Aembit/Api/WorkloadEvent.cs` ·
 - **Signature**: `GetWorkloadEvents(GetWorkloadEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `order` ← `Order`, `search` ← `Search`, `span-last-minutes` ← `SpanLastMinutes`, `span-last-hours` ← `SpanLastHours`, `start-date` ← `StartDate`, `end-date` ← `EndDate`, `application-protocol` ← `ApplicationProtocol`, `severity` ← `Severity`, `source-workload` ← `SourceWorkload`, `target-workload` ← `TargetWorkload`, `user-id` ← `UserId`
 - **Returns**: `EventListDto`
+- **Result**: `Task<ApiResult<EventListDto, GetWorkloadEventsError>> GetWorkloadEventsAsResult(GetWorkloadEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkloadEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

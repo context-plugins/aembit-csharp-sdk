@@ -11,6 +11,7 @@ Accessor: `client.ResourceSet` · Source: `src/Aembit/Api/ResourceSet.cs` · 6 o
 - **Signature**: `DeleteResourceSetIntegration(DeleteResourceSetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteResourceSetIntegrationError>> DeleteResourceSetIntegrationAsResult(DeleteResourceSetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteResourceSetIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.ResourceSet` · Source: `src/Aembit/Api/ResourceSet.cs` · 6 o
 - **Signature**: `GetResourceSet(GetResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ResourceSetDto`
+- **Result**: `Task<ApiResult<ResourceSetDto, GetResourceSetError>> GetResourceSetAsResult(GetResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.ResourceSet` · Source: `src/Aembit/Api/ResourceSet.cs` · 6 o
 - **Signature**: `GetResourceSets(GetResourceSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `ResourceSetDtoListDto`
+- **Result**: `Task<ApiResult<ResourceSetDtoListDto, GetResourceSetsError>> GetResourceSetsAsResult(GetResourceSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceSetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.ResourceSet` · Source: `src/Aembit/Api/ResourceSet.cs` · 6 o
 - **Signature**: `PatchResourceSet(PatchResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ResourceSetDto`
+- **Result**: `Task<ApiResult<ResourceSetDto, PatchResourceSetError>> PatchResourceSetAsResult(PatchResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchResourceSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.ResourceSet` · Source: `src/Aembit/Api/ResourceSet.cs` · 6 o
 
 - **Signature**: `PostResourceSet(PostResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ResourceSetDto`
+- **Result**: `Task<ApiResult<ResourceSetDto, PostResourceSetError>> PostResourceSetAsResult(PostResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostResourceSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +89,7 @@ Accessor: `client.ResourceSet` · Source: `src/Aembit/Api/ResourceSet.cs` · 6 o
 
 - **Signature**: `PutResourceSet(PutResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ResourceSetDto`
+- **Result**: `Task<ApiResult<ResourceSetDto, PutResourceSetError>> PutResourceSetAsResult(PutResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutResourceSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

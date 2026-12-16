@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -50,6 +50,31 @@ catch (ApiException<GetAccessAuthorizationEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessAuthorizationEvent.GetAccessAuthorizationEventAsResult(
+    new GetAccessAuthorizationEventRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AuthorizationEventDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -68,6 +93,8 @@ catch (ApiException<GetAccessAuthorizationEventError> ex)
 **OnSuccess**: <code>[AuthorizationEventDto](src/Aembit/Models/AuthorizationEventDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessAuthorizationEventError](src/Aembit/Errors/GetAccessAuthorizationEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AuthorizationEventDto, GetAccessAuthorizationEventError&gt;&gt; GetAccessAuthorizationEventAsResult(GetAccessAuthorizationEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -117,6 +144,31 @@ catch (ApiException<GetAccessAuthorizationEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessAuthorizationEvent.GetAccessAuthorizationEventsAsResult(
+    new GetAccessAuthorizationEventsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AuthorizationEventListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -135,6 +187,8 @@ catch (ApiException<GetAccessAuthorizationEventsError> ex)
 **OnSuccess**: <code>[AuthorizationEventListDto](src/Aembit/Models/AuthorizationEventListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessAuthorizationEventsError](src/Aembit/Errors/GetAccessAuthorizationEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AuthorizationEventListDto, GetAccessAuthorizationEventsError&gt;&gt; GetAccessAuthorizationEventsAsResult(GetAccessAuthorizationEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -189,6 +243,29 @@ catch (ApiException<DeleteAccessConditionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionApi.DeleteAccessConditionAsResult(new DeleteAccessConditionRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -207,6 +284,8 @@ catch (ApiException<DeleteAccessConditionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessConditionError](src/Aembit/Errors/DeleteAccessConditionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessConditionError&gt;&gt; DeleteAccessConditionAsResult(DeleteAccessConditionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -258,6 +337,33 @@ catch (ApiException<GetAccessConditionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionApi.GetAccessConditionAsResult(new GetAccessConditionRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessConditionDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -276,6 +382,8 @@ catch (ApiException<GetAccessConditionError> ex)
 **OnSuccess**: <code>[AccessConditionDto](src/Aembit/Models/AccessConditionDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessConditionError](src/Aembit/Errors/GetAccessConditionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessConditionDto, GetAccessConditionError&gt;&gt; GetAccessConditionAsResult(GetAccessConditionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -324,6 +432,30 @@ catch (ApiException<GetAccessConditionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionApi.GetAccessConditionsAsResult(new GetAccessConditionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessConditionDtoAccessConditionListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -342,6 +474,8 @@ catch (ApiException<GetAccessConditionsError> ex)
 **OnSuccess**: <code>[AccessConditionDtoAccessConditionListDto](src/Aembit/Models/AccessConditionDtoAccessConditionListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessConditionsError](src/Aembit/Errors/GetAccessConditionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessConditionDtoAccessConditionListDto, GetAccessConditionsError&gt;&gt; GetAccessConditionsAsResult(GetAccessConditionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -393,6 +527,33 @@ catch (ApiException<PatchAccessConditionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionApi.PatchAccessConditionAsResult(new PatchAccessConditionRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessConditionDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -411,6 +572,8 @@ catch (ApiException<PatchAccessConditionError> ex)
 **OnSuccess**: <code>[AccessConditionDto](src/Aembit/Models/AccessConditionDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchAccessConditionError](src/Aembit/Errors/PatchAccessConditionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessConditionDto, PatchAccessConditionError&gt;&gt; PatchAccessConditionAsResult(PatchAccessConditionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -459,6 +622,30 @@ catch (ApiException<PostAccessConditionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionApi.PostAccessConditionAsResult(new PostAccessConditionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessConditionDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -477,6 +664,8 @@ catch (ApiException<PostAccessConditionError> ex)
 **OnSuccess**: <code>[AccessConditionDto](src/Aembit/Models/AccessConditionDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAccessConditionError](src/Aembit/Errors/PostAccessConditionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessConditionDto, PostAccessConditionError&gt;&gt; PostAccessConditionAsResult(PostAccessConditionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -525,6 +714,30 @@ catch (ApiException<PutAccessConditionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionApi.PutAccessConditionAsResult(new PutAccessConditionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessConditionDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -543,6 +756,8 @@ catch (ApiException<PutAccessConditionError> ex)
 **OnSuccess**: <code>[AccessConditionDto](src/Aembit/Models/AccessConditionDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutAccessConditionError](src/Aembit/Errors/PutAccessConditionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessConditionDto, PutAccessConditionError&gt;&gt; PutAccessConditionAsResult(PutAccessConditionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -597,6 +812,29 @@ catch (ApiException<DeleteAccessCondition2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionV2.DeleteAccessCondition2AsResult(new DeleteAccessCondition2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -615,6 +853,8 @@ catch (ApiException<DeleteAccessCondition2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessCondition2Error](src/Aembit/Errors/DeleteAccessCondition2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessCondition2Error&gt;&gt; DeleteAccessCondition2AsResult(DeleteAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -666,6 +906,33 @@ catch (ApiException<GetAccessCondition2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionV2.GetAccessCondition2AsResult(new GetAccessCondition2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2AccessConditionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -684,6 +951,8 @@ catch (ApiException<GetAccessCondition2Error> ex)
 **OnSuccess**: <code>[ApiV2AccessConditionsResponse](src/Aembit/Models/AnyOf/ApiV2AccessConditionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessCondition2Error](src/Aembit/Errors/GetAccessCondition2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2AccessConditionsResponse, GetAccessCondition2Error&gt;&gt; GetAccessCondition2AsResult(GetAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -732,6 +1001,30 @@ catch (ApiException<GetAccessConditions2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionV2.GetAccessConditions2AsResult(new GetAccessConditions2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessConditionV2DtoAccessConditionListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -750,6 +1043,8 @@ catch (ApiException<GetAccessConditions2Error> ex)
 **OnSuccess**: <code>[AccessConditionV2DtoAccessConditionListDto](src/Aembit/Models/AccessConditionV2DtoAccessConditionListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessConditions2Error](src/Aembit/Errors/GetAccessConditions2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessConditionV2DtoAccessConditionListDto, GetAccessConditions2Error&gt;&gt; GetAccessConditions2AsResult(GetAccessConditions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -801,6 +1096,33 @@ catch (ApiException<PatchAccessCondition2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionV2.PatchAccessCondition2AsResult(new PatchAccessCondition2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2AccessConditionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -819,6 +1141,8 @@ catch (ApiException<PatchAccessCondition2Error> ex)
 **OnSuccess**: <code>[ApiV2AccessConditionsResponse](src/Aembit/Models/AnyOf/ApiV2AccessConditionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchAccessCondition2Error](src/Aembit/Errors/PatchAccessCondition2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2AccessConditionsResponse, PatchAccessCondition2Error&gt;&gt; PatchAccessCondition2AsResult(PatchAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -867,6 +1191,30 @@ catch (ApiException<PostAccessCondition2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionV2.PostAccessCondition2AsResult(new PostAccessCondition2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2AccessConditionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -885,6 +1233,8 @@ catch (ApiException<PostAccessCondition2Error> ex)
 **OnSuccess**: <code>[ApiV2AccessConditionsResponse](src/Aembit/Models/AnyOf/ApiV2AccessConditionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAccessCondition2Error](src/Aembit/Errors/PostAccessCondition2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2AccessConditionsResponse, PostAccessCondition2Error&gt;&gt; PostAccessCondition2AsResult(PostAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -933,6 +1283,30 @@ catch (ApiException<PutAccessCondition2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessConditionV2.PutAccessCondition2AsResult(new PutAccessCondition2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2AccessConditionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -951,6 +1325,8 @@ catch (ApiException<PutAccessCondition2Error> ex)
 **OnSuccess**: <code>[ApiV2AccessConditionsResponse](src/Aembit/Models/AnyOf/ApiV2AccessConditionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutAccessCondition2Error](src/Aembit/Errors/PutAccessCondition2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2AccessConditionsResponse, PutAccessCondition2Error&gt;&gt; PutAccessCondition2AsResult(PutAccessCondition2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1005,6 +1381,29 @@ catch (ApiException<DeleteAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.DeleteAccessPolicyAsResult(new DeleteAccessPolicyRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1023,6 +1422,8 @@ catch (ApiException<DeleteAccessPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessPolicyError](src/Aembit/Errors/DeleteAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessPolicyError&gt;&gt; DeleteAccessPolicyAsResult(DeleteAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1071,6 +1472,30 @@ catch (ApiException<GetAccessPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.GetAccessPoliciesAsResult(new GetAccessPoliciesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1089,6 +1514,8 @@ catch (ApiException<GetAccessPoliciesError> ex)
 **OnSuccess**: <code>[PolicyListDto](src/Aembit/Models/PolicyListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPoliciesError](src/Aembit/Errors/GetAccessPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyListDto, GetAccessPoliciesError&gt;&gt; GetAccessPoliciesAsResult(GetAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1140,6 +1567,33 @@ catch (ApiException<GetAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.GetAccessPolicyAsResult(new GetAccessPolicyRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1158,6 +1612,8 @@ catch (ApiException<GetAccessPolicyError> ex)
 **OnSuccess**: <code>[PolicyExternalDto](src/Aembit/Models/PolicyExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyError](src/Aembit/Errors/GetAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyExternalDto, GetAccessPolicyError&gt;&gt; GetAccessPolicyAsResult(GetAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1210,6 +1666,35 @@ catch (ApiException<GetAccessPolicyByWorkloadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.GetAccessPolicyByWorkloadsAsResult(
+    new GetAccessPolicyByWorkloadsRequest
+    {
+        ClientWorkloadId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        ServerWorkloadId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1228,6 +1713,8 @@ catch (ApiException<GetAccessPolicyByWorkloadsError> ex)
 **OnSuccess**: <code>[PolicyExternalDto](src/Aembit/Models/PolicyExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyByWorkloadsError](src/Aembit/Errors/GetAccessPolicyByWorkloadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyExternalDto, GetAccessPolicyByWorkloadsError&gt;&gt; GetAccessPolicyByWorkloadsAsResult(GetAccessPolicyByWorkloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1279,6 +1766,33 @@ catch (ApiException<PatchAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.PatchAccessPolicyAsResult(new PatchAccessPolicyRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1297,6 +1811,8 @@ catch (ApiException<PatchAccessPolicyError> ex)
 **OnSuccess**: <code>[PolicyDto](src/Aembit/Models/PolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchAccessPolicyError](src/Aembit/Errors/PatchAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyDto, PatchAccessPolicyError&gt;&gt; PatchAccessPolicyAsResult(PatchAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1345,6 +1861,30 @@ catch (ApiException<PostAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.PostAccessPolicyAsResult(new PostAccessPolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1363,6 +1903,8 @@ catch (ApiException<PostAccessPolicyError> ex)
 **OnSuccess**: <code>[PolicyDto](src/Aembit/Models/PolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAccessPolicyError](src/Aembit/Errors/PostAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyDto, PostAccessPolicyError&gt;&gt; PostAccessPolicyAsResult(PostAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1413,6 +1955,29 @@ catch (ApiException<PostAccessPolicyNoteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.PostAccessPolicyNoteAsResult(new PostAccessPolicyNoteRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1431,6 +1996,8 @@ catch (ApiException<PostAccessPolicyNoteError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAccessPolicyNoteError](src/Aembit/Errors/PostAccessPolicyNoteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PostAccessPolicyNoteError&gt;&gt; PostAccessPolicyNoteAsResult(PostAccessPolicyNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1479,6 +2046,30 @@ catch (ApiException<PutAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyDeprecated.PutAccessPolicyAsResult(new PutAccessPolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1497,6 +2088,8 @@ catch (ApiException<PutAccessPolicyError> ex)
 **OnSuccess**: <code>[PolicyDto](src/Aembit/Models/PolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutAccessPolicyError](src/Aembit/Errors/PutAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyDto, PutAccessPolicyError&gt;&gt; PutAccessPolicyAsResult(PutAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1551,6 +2144,29 @@ catch (ApiException<DeleteAccessPolicyV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.DeleteAccessPolicyV2AsResult(new DeleteAccessPolicyV2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1569,6 +2185,8 @@ catch (ApiException<DeleteAccessPolicyV2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessPolicyV2Error](src/Aembit/Errors/DeleteAccessPolicyV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessPolicyV2Error&gt;&gt; DeleteAccessPolicyV2AsResult(DeleteAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1617,6 +2235,30 @@ catch (ApiException<GetAccessPoliciesV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.GetAccessPoliciesV2AsResult(new GetAccessPoliciesV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPolicyDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1635,6 +2277,8 @@ catch (ApiException<GetAccessPoliciesV2Error> ex)
 **OnSuccess**: <code>[GetPolicyDtoListDto](src/Aembit/Models/GetPolicyDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPoliciesV2Error](src/Aembit/Errors/GetAccessPoliciesV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPolicyDtoListDto, GetAccessPoliciesV2Error&gt;&gt; GetAccessPoliciesV2AsResult(GetAccessPoliciesV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1687,6 +2331,34 @@ catch (ApiException<GetAccessPolicyByWorkloadsV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.GetAccessPolicyByWorkloadsV2AsResult(new GetAccessPolicyByWorkloadsV2Request
+{
+    ClientWorkloadId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ServerWorkloadId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1705,6 +2377,8 @@ catch (ApiException<GetAccessPolicyByWorkloadsV2Error> ex)
 **OnSuccess**: <code>[GetPolicyDto](src/Aembit/Models/GetPolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyByWorkloadsV2Error](src/Aembit/Errors/GetAccessPolicyByWorkloadsV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPolicyDto, GetAccessPolicyByWorkloadsV2Error&gt;&gt; GetAccessPolicyByWorkloadsV2AsResult(GetAccessPolicyByWorkloadsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1754,6 +2428,31 @@ catch (ApiException<GetAccessPolicyCredentialMappingsV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.GetAccessPolicyCredentialMappingsV2AsResult(
+    new GetAccessPolicyCredentialMappingsV2Request { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyNoteDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1772,6 +2471,8 @@ catch (ApiException<GetAccessPolicyCredentialMappingsV2Error> ex)
 **OnSuccess**: <code>[PolicyNoteDtoListDto](src/Aembit/Models/PolicyNoteDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyCredentialMappingsV2Error](src/Aembit/Errors/GetAccessPolicyCredentialMappingsV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyNoteDtoListDto, GetAccessPolicyCredentialMappingsV2Error&gt;&gt; GetAccessPolicyCredentialMappingsV2AsResult(GetAccessPolicyCredentialMappingsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1823,6 +2524,33 @@ catch (ApiException<GetAccessPolicyNotesV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.GetAccessPolicyNotesV2AsResult(new GetAccessPolicyNotesV2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PolicyNoteDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1841,6 +2569,8 @@ catch (ApiException<GetAccessPolicyNotesV2Error> ex)
 **OnSuccess**: <code>[PolicyNoteDtoListDto](src/Aembit/Models/PolicyNoteDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyNotesV2Error](src/Aembit/Errors/GetAccessPolicyNotesV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PolicyNoteDtoListDto, GetAccessPolicyNotesV2Error&gt;&gt; GetAccessPolicyNotesV2AsResult(GetAccessPolicyNotesV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1892,6 +2622,33 @@ catch (ApiException<GetAccessPolicyV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.GetAccessPolicyV2AsResult(new GetAccessPolicyV2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1910,6 +2667,8 @@ catch (ApiException<GetAccessPolicyV2Error> ex)
 **OnSuccess**: <code>[GetPolicyDto](src/Aembit/Models/GetPolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyV2Error](src/Aembit/Errors/GetAccessPolicyV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPolicyDto, GetAccessPolicyV2Error&gt;&gt; GetAccessPolicyV2AsResult(GetAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1961,6 +2720,33 @@ catch (ApiException<PatchAccessPolicyV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.PatchAccessPolicyV2AsResult(new PatchAccessPolicyV2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1979,6 +2765,8 @@ catch (ApiException<PatchAccessPolicyV2Error> ex)
 **OnSuccess**: <code>[CreatePolicyDto](src/Aembit/Models/CreatePolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchAccessPolicyV2Error](src/Aembit/Errors/PatchAccessPolicyV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePolicyDto, PatchAccessPolicyV2Error&gt;&gt; PatchAccessPolicyV2AsResult(PatchAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2029,6 +2817,29 @@ catch (ApiException<PostAccessPolicyNoteV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.PostAccessPolicyNoteV2AsResult(new PostAccessPolicyNoteV2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2047,6 +2858,8 @@ catch (ApiException<PostAccessPolicyNoteV2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAccessPolicyNoteV2Error](src/Aembit/Errors/PostAccessPolicyNoteV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PostAccessPolicyNoteV2Error&gt;&gt; PostAccessPolicyNoteV2AsResult(PostAccessPolicyNoteV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2095,6 +2908,30 @@ catch (ApiException<PostAccessPolicyV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.PostAccessPolicyV2AsResult(new PostAccessPolicyV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2113,6 +2950,8 @@ catch (ApiException<PostAccessPolicyV2Error> ex)
 **OnSuccess**: <code>[CreatePolicyDto](src/Aembit/Models/CreatePolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAccessPolicyV2Error](src/Aembit/Errors/PostAccessPolicyV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePolicyDto, PostAccessPolicyV2Error&gt;&gt; PostAccessPolicyV2AsResult(PostAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2161,6 +3000,30 @@ catch (ApiException<PutAccessPolicyV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicyV2.PutAccessPolicyV2AsResult(new PutAccessPolicyV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2179,6 +3042,8 @@ catch (ApiException<PutAccessPolicyV2Error> ex)
 **OnSuccess**: <code>[CreatePolicyDto](src/Aembit/Models/CreatePolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutAccessPolicyV2Error](src/Aembit/Errors/PutAccessPolicyV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePolicyDto, PutAccessPolicyV2Error&gt;&gt; PutAccessPolicyV2AsResult(PutAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2233,6 +3098,29 @@ catch (ApiException<DeleteAgentControllerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.DeleteAgentControllerAsResult(new DeleteAgentControllerRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2251,6 +3139,8 @@ catch (ApiException<DeleteAgentControllerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteAgentControllerError](src/Aembit/Errors/DeleteAgentControllerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAgentControllerError&gt;&gt; DeleteAgentControllerAsResult(DeleteAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2302,6 +3192,33 @@ catch (ApiException<GetAgentControllerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.GetAgentControllerAsResult(new GetAgentControllerRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentControllerDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2320,6 +3237,8 @@ catch (ApiException<GetAgentControllerError> ex)
 **OnSuccess**: <code>[AgentControllerDto](src/Aembit/Models/AgentControllerDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAgentControllerError](src/Aembit/Errors/GetAgentControllerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentControllerDto, GetAgentControllerError&gt;&gt; GetAgentControllerAsResult(GetAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2368,6 +3287,30 @@ catch (ApiException<GetAgentControllersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.GetAgentControllersAsResult(new GetAgentControllersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentControllerListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2386,6 +3329,8 @@ catch (ApiException<GetAgentControllersError> ex)
 **OnSuccess**: <code>[AgentControllerListDto](src/Aembit/Models/AgentControllerListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAgentControllersError](src/Aembit/Errors/GetAgentControllersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentControllerListDto, GetAgentControllersError&gt;&gt; GetAgentControllersAsResult(GetAgentControllersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2437,6 +3382,33 @@ catch (ApiException<PatchAgentControllerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.PatchAgentControllerAsResult(new PatchAgentControllerRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentControllerDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2455,6 +3427,8 @@ catch (ApiException<PatchAgentControllerError> ex)
 **OnSuccess**: <code>[AgentControllerDto](src/Aembit/Models/AgentControllerDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchAgentControllerError](src/Aembit/Errors/PatchAgentControllerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentControllerDto, PatchAgentControllerError&gt;&gt; PatchAgentControllerAsResult(PatchAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2503,6 +3477,30 @@ catch (ApiException<PostAgentControllerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.PostAgentControllerAsResult(new PostAgentControllerRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentControllerDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2521,6 +3519,8 @@ catch (ApiException<PostAgentControllerError> ex)
 **OnSuccess**: <code>[AgentControllerDto](src/Aembit/Models/AgentControllerDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAgentControllerError](src/Aembit/Errors/PostAgentControllerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentControllerDto, PostAgentControllerError&gt;&gt; PostAgentControllerAsResult(PostAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2572,6 +3572,33 @@ catch (ApiException<PostAgentControllerDeviceCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.PostAgentControllerDeviceCodeAsResult(new PostAgentControllerDeviceCodeRequest
+{
+    AgentControllerExternalId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentControllerDeviceCodeDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2590,6 +3617,8 @@ catch (ApiException<PostAgentControllerDeviceCodeError> ex)
 **OnSuccess**: <code>[AgentControllerDeviceCodeDto](src/Aembit/Models/AgentControllerDeviceCodeDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostAgentControllerDeviceCodeError](src/Aembit/Errors/PostAgentControllerDeviceCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentControllerDeviceCodeDto, PostAgentControllerDeviceCodeError&gt;&gt; PostAgentControllerDeviceCodeAsResult(PostAgentControllerDeviceCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2638,6 +3667,30 @@ catch (ApiException<PutAgentControllerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentController.PutAgentControllerAsResult(new PutAgentControllerRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentControllerDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2656,6 +3709,8 @@ catch (ApiException<PutAgentControllerError> ex)
 **OnSuccess**: <code>[AgentControllerDto](src/Aembit/Models/AgentControllerDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutAgentControllerError](src/Aembit/Errors/PutAgentControllerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentControllerDto, PutAgentControllerError&gt;&gt; PutAgentControllerAsResult(PutAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2711,6 +3766,33 @@ catch (ApiException<GetAuditLogError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AuditLog.GetAuditLogAsResult(new GetAuditLogRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AuditLogDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2729,6 +3811,8 @@ catch (ApiException<GetAuditLogError> ex)
 **OnSuccess**: <code>[AuditLogDto](src/Aembit/Models/AuditLogDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAuditLogError](src/Aembit/Errors/GetAuditLogError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AuditLogDto, GetAuditLogError&gt;&gt; GetAuditLogAsResult(GetAuditLogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2777,6 +3861,30 @@ catch (ApiException<GetAuditLogsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AuditLog.GetAuditLogsAsResult(new GetAuditLogsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AuditLogListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2795,6 +3903,8 @@ catch (ApiException<GetAuditLogsError> ex)
 **OnSuccess**: <code>[AuditLogListDto](src/Aembit/Models/AuditLogListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetAuditLogsError](src/Aembit/Errors/GetAuditLogsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AuditLogListDto, GetAuditLogsError&gt;&gt; GetAuditLogsAsResult(GetAuditLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2851,6 +3961,30 @@ catch (ApiException<EdgeApiAuthError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Auth.EdgeApiAuthAsResult(new EdgeApiAuthRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TokenDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetGenericResponseDto(out var payload))
+    {
+        // TODO: Handle 'payload' of type GenericResponseDto
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2869,6 +4003,8 @@ catch (ApiException<EdgeApiAuthError> ex)
 **OnSuccess**: <code>[TokenDto](src/Aembit/Models/TokenDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[EdgeApiAuthError](src/Aembit/Errors/EdgeApiAuthError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TokenDto, EdgeApiAuthError&gt;&gt; EdgeApiAuthAsResult(EdgeApiAuthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2923,6 +4059,29 @@ catch (ApiException<DeleteClientWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.DeleteClientWorkloadAsResult(new DeleteClientWorkloadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2941,6 +4100,8 @@ catch (ApiException<DeleteClientWorkloadError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteClientWorkloadError](src/Aembit/Errors/DeleteClientWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteClientWorkloadError&gt;&gt; DeleteClientWorkloadAsResult(DeleteClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2989,6 +4150,30 @@ catch (ApiException<GetClientIdentifiersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.GetClientIdentifiersAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ClientIdentifierExternalDto>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2997,6 +4182,8 @@ catch (ApiException<GetClientIdentifiersError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ClientIdentifierExternalDto](src/Aembit/Models/ClientIdentifierExternalDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetClientIdentifiersError](src/Aembit/Errors/GetClientIdentifiersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ClientIdentifierExternalDto&gt;, GetClientIdentifiersError&gt;&gt; GetClientIdentifiersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3048,6 +4235,33 @@ catch (ApiException<GetClientWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.GetClientWorkloadAsResult(new GetClientWorkloadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3066,6 +4280,8 @@ catch (ApiException<GetClientWorkloadError> ex)
 **OnSuccess**: <code>[ClientWorkloadExternalDto](src/Aembit/Models/ClientWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetClientWorkloadError](src/Aembit/Errors/GetClientWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientWorkloadExternalDto, GetClientWorkloadError&gt;&gt; GetClientWorkloadAsResult(GetClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3114,6 +4330,30 @@ catch (ApiException<GetClientWorkloadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.GetClientWorkloadsAsResult(new GetClientWorkloadsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientWorkloadListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3132,6 +4372,8 @@ catch (ApiException<GetClientWorkloadsError> ex)
 **OnSuccess**: <code>[ClientWorkloadListDto](src/Aembit/Models/ClientWorkloadListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetClientWorkloadsError](src/Aembit/Errors/GetClientWorkloadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientWorkloadListDto, GetClientWorkloadsError&gt;&gt; GetClientWorkloadsAsResult(GetClientWorkloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3183,6 +4425,33 @@ catch (ApiException<PatchClientWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.PatchClientWorkloadAsResult(new PatchClientWorkloadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3201,6 +4470,8 @@ catch (ApiException<PatchClientWorkloadError> ex)
 **OnSuccess**: <code>[ClientWorkloadExternalDto](src/Aembit/Models/ClientWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchClientWorkloadError](src/Aembit/Errors/PatchClientWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientWorkloadExternalDto, PatchClientWorkloadError&gt;&gt; PatchClientWorkloadAsResult(PatchClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3249,6 +4520,30 @@ catch (ApiException<PostClientWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.PostClientWorkloadAsResult(new PostClientWorkloadRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3267,6 +4562,8 @@ catch (ApiException<PostClientWorkloadError> ex)
 **OnSuccess**: <code>[ClientWorkloadExternalDto](src/Aembit/Models/ClientWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostClientWorkloadError](src/Aembit/Errors/PostClientWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientWorkloadExternalDto, PostClientWorkloadError&gt;&gt; PostClientWorkloadAsResult(PostClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3315,6 +4612,30 @@ catch (ApiException<PutClientWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientWorkload.PutClientWorkloadAsResult(new PutClientWorkloadRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3333,6 +4654,8 @@ catch (ApiException<PutClientWorkloadError> ex)
 **OnSuccess**: <code>[ClientWorkloadExternalDto](src/Aembit/Models/ClientWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutClientWorkloadError](src/Aembit/Errors/PutClientWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientWorkloadExternalDto, PutClientWorkloadError&gt;&gt; PutClientWorkloadAsResult(PutClientWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3385,6 +4708,30 @@ catch (ApiException<GetComplianceSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Compliance.GetComplianceSettingsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SettingDto>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3393,6 +4740,8 @@ catch (ApiException<GetComplianceSettingsError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SettingDto](src/Aembit/Models/SettingDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetComplianceSettingsError](src/Aembit/Errors/GetComplianceSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SettingDto&gt;, GetComplianceSettingsError&gt;&gt; GetComplianceSettingsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3431,6 +4780,30 @@ catch (ApiException<UpdateComplianceSettingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Compliance.UpdateComplianceSettingAsResult(new UpdateComplianceSettingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SettingDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3449,6 +4822,8 @@ catch (ApiException<UpdateComplianceSettingError> ex)
 **OnSuccess**: <code>[SettingDto](src/Aembit/Models/SettingDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[UpdateComplianceSettingError](src/Aembit/Errors/UpdateComplianceSettingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SettingDto, UpdateComplianceSettingError&gt;&gt; UpdateComplianceSettingAsResult(UpdateComplianceSettingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3503,6 +4878,29 @@ catch (ApiException<DeleteContentSecurityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContentSecurityApi.DeleteContentSecurityAsResult(new DeleteContentSecurityRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3521,6 +4919,8 @@ catch (ApiException<DeleteContentSecurityError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteContentSecurityError](src/Aembit/Errors/DeleteContentSecurityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteContentSecurityError&gt;&gt; DeleteContentSecurityAsResult(DeleteContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3572,6 +4972,33 @@ catch (ApiException<GetContentSecurityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContentSecurityApi.GetContentSecurityAsResult(new GetContentSecurityRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1ContentSecurityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3590,6 +5017,8 @@ catch (ApiException<GetContentSecurityError> ex)
 **OnSuccess**: <code>[ApiV1ContentSecurityResponse](src/Aembit/Models/AnyOf/ApiV1ContentSecurityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetContentSecurityError](src/Aembit/Errors/GetContentSecurityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1ContentSecurityResponse, GetContentSecurityError&gt;&gt; GetContentSecurityAsResult(GetContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3638,6 +5067,30 @@ catch (ApiException<GetContentSecurityListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContentSecurityApi.GetContentSecurityListAsResult(new GetContentSecurityListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ContentSecurityDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3656,6 +5109,8 @@ catch (ApiException<GetContentSecurityListError> ex)
 **OnSuccess**: <code>[ContentSecurityDtoListDto](src/Aembit/Models/ContentSecurityDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetContentSecurityListError](src/Aembit/Errors/GetContentSecurityListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ContentSecurityDtoListDto, GetContentSecurityListError&gt;&gt; GetContentSecurityListAsResult(GetContentSecurityListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3707,6 +5162,33 @@ catch (ApiException<PatchContentSecurityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContentSecurityApi.PatchContentSecurityAsResult(new PatchContentSecurityRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1ContentSecurityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3725,6 +5207,8 @@ catch (ApiException<PatchContentSecurityError> ex)
 **OnSuccess**: <code>[ApiV1ContentSecurityResponse](src/Aembit/Models/AnyOf/ApiV1ContentSecurityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchContentSecurityError](src/Aembit/Errors/PatchContentSecurityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1ContentSecurityResponse, PatchContentSecurityError&gt;&gt; PatchContentSecurityAsResult(PatchContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3773,6 +5257,30 @@ catch (ApiException<PostContentSecurityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContentSecurityApi.PostContentSecurityAsResult(new PostContentSecurityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1ContentSecurityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3791,6 +5299,8 @@ catch (ApiException<PostContentSecurityError> ex)
 **OnSuccess**: <code>[ApiV1ContentSecurityResponse](src/Aembit/Models/AnyOf/ApiV1ContentSecurityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostContentSecurityError](src/Aembit/Errors/PostContentSecurityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1ContentSecurityResponse, PostContentSecurityError&gt;&gt; PostContentSecurityAsResult(PostContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3839,6 +5349,30 @@ catch (ApiException<PutContentSecurityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContentSecurityApi.PutContentSecurityAsResult(new PutContentSecurityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1ContentSecurityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3857,6 +5391,8 @@ catch (ApiException<PutContentSecurityError> ex)
 **OnSuccess**: <code>[ApiV1ContentSecurityResponse](src/Aembit/Models/AnyOf/ApiV1ContentSecurityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutContentSecurityError](src/Aembit/Errors/PutContentSecurityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1ContentSecurityResponse, PutContentSecurityError&gt;&gt; PutContentSecurityAsResult(PutContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3911,6 +5447,27 @@ catch (ApiException<DeleteCredentialProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.DeleteCredentialProviderAsResult(
+    new DeleteCredentialProviderRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3929,6 +5486,8 @@ catch (ApiException<DeleteCredentialProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteCredentialProviderError](src/Aembit/Errors/DeleteCredentialProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCredentialProviderError&gt;&gt; DeleteCredentialProviderAsResult(DeleteCredentialProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3980,6 +5539,33 @@ catch (ApiException<GetCredentialProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.GetCredentialProviderAsResult(new GetCredentialProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialProviderUidto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3998,6 +5584,8 @@ catch (ApiException<GetCredentialProviderError> ex)
 **OnSuccess**: <code>[CredentialProviderUidto](src/Aembit/Models/CredentialProviderUidto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderError](src/Aembit/Errors/GetCredentialProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialProviderUidto, GetCredentialProviderError&gt;&gt; GetCredentialProviderAsResult(GetCredentialProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4046,6 +5634,27 @@ catch (ApiException<GetCredentialProviderAuthorizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.GetCredentialProviderAuthorizationAsResult(
+    new GetCredentialProviderAuthorizationRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4064,6 +5673,8 @@ catch (ApiException<GetCredentialProviderAuthorizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderAuthorizationError](src/Aembit/Errors/GetCredentialProviderAuthorizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCredentialProviderAuthorizationError&gt;&gt; GetCredentialProviderAuthorizationAsResult(GetCredentialProviderAuthorizationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4113,6 +5724,31 @@ catch (ApiException<GetCredentialProviderVerificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.GetCredentialProviderVerificationAsResult(
+    new GetCredentialProviderVerificationRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4131,6 +5767,8 @@ catch (ApiException<GetCredentialProviderVerificationError> ex)
 **OnSuccess**: <code>[GenericResponseDto](src/Aembit/Models/GenericResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderVerificationError](src/Aembit/Errors/GetCredentialProviderVerificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponseDto, GetCredentialProviderVerificationError&gt;&gt; GetCredentialProviderVerificationAsResult(GetCredentialProviderVerificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4180,6 +5818,31 @@ catch (ApiException<GetCredentialProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.GetCredentialProvidersAsResult(
+    new GetCredentialProvidersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialProviderUidtoCredentialProviderListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4198,6 +5861,8 @@ catch (ApiException<GetCredentialProvidersError> ex)
 **OnSuccess**: <code>[CredentialProviderUidtoCredentialProviderListDto](src/Aembit/Models/CredentialProviderUidtoCredentialProviderListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProvidersError](src/Aembit/Errors/GetCredentialProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialProviderUidtoCredentialProviderListDto, GetCredentialProvidersError&gt;&gt; GetCredentialProvidersAsResult(GetCredentialProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4249,6 +5914,31 @@ catch (ApiException<PatchCredentialProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.PatchCredentialProviderAsResult(
+    new PatchCredentialProviderRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialProviderUidto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4267,6 +5957,8 @@ catch (ApiException<PatchCredentialProviderError> ex)
 **OnSuccess**: <code>[CredentialProviderUidto](src/Aembit/Models/CredentialProviderUidto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchCredentialProviderError](src/Aembit/Errors/PatchCredentialProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialProviderUidto, PatchCredentialProviderError&gt;&gt; PatchCredentialProviderAsResult(PatchCredentialProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4316,6 +6008,31 @@ catch (ApiException<PostCredentialProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.PostCredentialProviderAsResult(
+    new PostCredentialProviderRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialProviderUidto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4334,6 +6051,8 @@ catch (ApiException<PostCredentialProviderError> ex)
 **OnSuccess**: <code>[CredentialProviderUidto](src/Aembit/Models/CredentialProviderUidto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostCredentialProviderError](src/Aembit/Errors/PostCredentialProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialProviderUidto, PostCredentialProviderError&gt;&gt; PostCredentialProviderAsResult(PostCredentialProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4382,6 +6101,31 @@ catch (ApiException<PutCredentialProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderDeprecated.PutCredentialProviderAsResult(
+    new PutCredentialProviderRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialProviderUidto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4400,6 +6144,8 @@ catch (ApiException<PutCredentialProviderError> ex)
 **OnSuccess**: <code>[CredentialProviderUidto](src/Aembit/Models/CredentialProviderUidto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutCredentialProviderError](src/Aembit/Errors/PutCredentialProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialProviderUidto, PutCredentialProviderError&gt;&gt; PutCredentialProviderAsResult(PutCredentialProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4452,6 +6198,27 @@ catch (ApiException<DeleteCredentialProviderIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.DeleteCredentialProviderIntegrationAsResult(
+    new DeleteCredentialProviderIntegrationRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4470,6 +6237,8 @@ catch (ApiException<DeleteCredentialProviderIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteCredentialProviderIntegrationError](src/Aembit/Errors/DeleteCredentialProviderIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCredentialProviderIntegrationError&gt;&gt; DeleteCredentialProviderIntegrationAsResult(DeleteCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4519,6 +6288,31 @@ catch (ApiException<GetCredentialProviderIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.GetCredentialProviderIntegrationAsResult(
+    new GetCredentialProviderIntegrationRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1CredentialIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4537,6 +6331,8 @@ catch (ApiException<GetCredentialProviderIntegrationError> ex)
 **OnSuccess**: <code>[ApiV1CredentialIntegrationsResponse](src/Aembit/Models/AnyOf/ApiV1CredentialIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderIntegrationError](src/Aembit/Errors/GetCredentialProviderIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1CredentialIntegrationsResponse, GetCredentialProviderIntegrationError&gt;&gt; GetCredentialProviderIntegrationAsResult(GetCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4586,6 +6382,31 @@ catch (ApiException<GetCredentialProviderIntegrationListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.GetCredentialProviderIntegrationListAsResult(
+    new GetCredentialProviderIntegrationListRequest { Type = CredentialProviderIntegrationType.GitLab });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<GuidStringKeyValuePairDto>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4604,6 +6425,8 @@ catch (ApiException<GetCredentialProviderIntegrationListError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[GuidStringKeyValuePairDto](src/Aembit/Models/GuidStringKeyValuePairDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderIntegrationListError](src/Aembit/Errors/GetCredentialProviderIntegrationListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;GuidStringKeyValuePairDto&gt;, GetCredentialProviderIntegrationListError&gt;&gt; GetCredentialProviderIntegrationListAsResult(GetCredentialProviderIntegrationListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4653,6 +6476,31 @@ catch (ApiException<GetCredentialProviderIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.GetCredentialProviderIntegrationsAsResult(
+    new GetCredentialProviderIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCredentialProviderIntegrationDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4671,6 +6519,8 @@ catch (ApiException<GetCredentialProviderIntegrationsError> ex)
 **OnSuccess**: <code>[ListCredentialProviderIntegrationDtoListDto](src/Aembit/Models/ListCredentialProviderIntegrationDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderIntegrationsError](src/Aembit/Errors/GetCredentialProviderIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCredentialProviderIntegrationDtoListDto, GetCredentialProviderIntegrationsError&gt;&gt; GetCredentialProviderIntegrationsAsResult(GetCredentialProviderIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4720,6 +6570,31 @@ catch (ApiException<PatchCredentialProviderIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.PatchCredentialProviderIntegrationAsResult(
+    new PatchCredentialProviderIntegrationRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1CredentialIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4738,6 +6613,8 @@ catch (ApiException<PatchCredentialProviderIntegrationError> ex)
 **OnSuccess**: <code>[ApiV1CredentialIntegrationsResponse](src/Aembit/Models/AnyOf/ApiV1CredentialIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchCredentialProviderIntegrationError](src/Aembit/Errors/PatchCredentialProviderIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1CredentialIntegrationsResponse, PatchCredentialProviderIntegrationError&gt;&gt; PatchCredentialProviderIntegrationAsResult(PatchCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4787,6 +6664,31 @@ catch (ApiException<PostCredentialProviderIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.PostCredentialProviderIntegrationAsResult(
+    new PostCredentialProviderIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1CredentialIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4805,6 +6707,8 @@ catch (ApiException<PostCredentialProviderIntegrationError> ex)
 **OnSuccess**: <code>[ApiV1CredentialIntegrationsResponse](src/Aembit/Models/AnyOf/ApiV1CredentialIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostCredentialProviderIntegrationError](src/Aembit/Errors/PostCredentialProviderIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1CredentialIntegrationsResponse, PostCredentialProviderIntegrationError&gt;&gt; PostCredentialProviderIntegrationAsResult(PostCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4854,6 +6758,31 @@ catch (ApiException<PutCredentialProviderIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderIntegration.PutCredentialProviderIntegrationAsResult(
+    new PutCredentialProviderIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1CredentialIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4872,6 +6801,8 @@ catch (ApiException<PutCredentialProviderIntegrationError> ex)
 **OnSuccess**: <code>[ApiV1CredentialIntegrationsResponse](src/Aembit/Models/AnyOf/ApiV1CredentialIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutCredentialProviderIntegrationError](src/Aembit/Errors/PutCredentialProviderIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1CredentialIntegrationsResponse, PutCredentialProviderIntegrationError&gt;&gt; PutCredentialProviderIntegrationAsResult(PutCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4926,6 +6857,29 @@ catch (ApiException<DeleteCredentialProvider2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.DeleteCredentialProvider2AsResult(new DeleteCredentialProvider2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4944,6 +6898,8 @@ catch (ApiException<DeleteCredentialProvider2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteCredentialProvider2Error](src/Aembit/Errors/DeleteCredentialProvider2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCredentialProvider2Error&gt;&gt; DeleteCredentialProvider2AsResult(DeleteCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4992,6 +6948,27 @@ catch (ApiException<GetCredentialProviderAuthorizationV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.GetCredentialProviderAuthorizationV2AsResult(
+    new GetCredentialProviderAuthorizationV2Request { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5010,6 +6987,8 @@ catch (ApiException<GetCredentialProviderAuthorizationV2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderAuthorizationV2Error](src/Aembit/Errors/GetCredentialProviderAuthorizationV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCredentialProviderAuthorizationV2Error&gt;&gt; GetCredentialProviderAuthorizationV2AsResult(GetCredentialProviderAuthorizationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5059,6 +7038,31 @@ catch (ApiException<GetCredentialProviderVerificationV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.GetCredentialProviderVerificationV2AsResult(
+    new GetCredentialProviderVerificationV2Request { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5077,6 +7081,8 @@ catch (ApiException<GetCredentialProviderVerificationV2Error> ex)
 **OnSuccess**: <code>[GenericResponseDto](src/Aembit/Models/GenericResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProviderVerificationV2Error](src/Aembit/Errors/GetCredentialProviderVerificationV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponseDto, GetCredentialProviderVerificationV2Error&gt;&gt; GetCredentialProviderVerificationV2AsResult(GetCredentialProviderVerificationV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5128,6 +7134,33 @@ catch (ApiException<GetCredentialProvider2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.GetCredentialProvider2AsResult(new GetCredentialProvider2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2CredentialProvidersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5146,6 +7179,8 @@ catch (ApiException<GetCredentialProvider2Error> ex)
 **OnSuccess**: <code>[ApiV2CredentialProvidersResponse](src/Aembit/Models/AnyOf/ApiV2CredentialProvidersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProvider2Error](src/Aembit/Errors/GetCredentialProvider2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2CredentialProvidersResponse, GetCredentialProvider2Error&gt;&gt; GetCredentialProvider2AsResult(GetCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5194,6 +7229,30 @@ catch (ApiException<GetCredentialProvidersV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.GetCredentialProvidersV2AsResult(new GetCredentialProvidersV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialProviderV2DtoCredentialProviderListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5212,6 +7271,8 @@ catch (ApiException<GetCredentialProvidersV2Error> ex)
 **OnSuccess**: <code>[CredentialProviderV2DtoCredentialProviderListDto](src/Aembit/Models/CredentialProviderV2DtoCredentialProviderListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetCredentialProvidersV2Error](src/Aembit/Errors/GetCredentialProvidersV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialProviderV2DtoCredentialProviderListDto, GetCredentialProvidersV2Error&gt;&gt; GetCredentialProvidersV2AsResult(GetCredentialProvidersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5263,6 +7324,33 @@ catch (ApiException<PatchCredentialProviderV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.PatchCredentialProviderV2AsResult(new PatchCredentialProviderV2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2CredentialProvidersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5281,6 +7369,8 @@ catch (ApiException<PatchCredentialProviderV2Error> ex)
 **OnSuccess**: <code>[ApiV2CredentialProvidersResponse](src/Aembit/Models/AnyOf/ApiV2CredentialProvidersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchCredentialProviderV2Error](src/Aembit/Errors/PatchCredentialProviderV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2CredentialProvidersResponse, PatchCredentialProviderV2Error&gt;&gt; PatchCredentialProviderV2AsResult(PatchCredentialProviderV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5329,6 +7419,30 @@ catch (ApiException<PostCredentialProvider2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.PostCredentialProvider2AsResult(new PostCredentialProvider2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2CredentialProvidersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5347,6 +7461,8 @@ catch (ApiException<PostCredentialProvider2Error> ex)
 **OnSuccess**: <code>[ApiV2CredentialProvidersResponse](src/Aembit/Models/AnyOf/ApiV2CredentialProvidersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostCredentialProvider2Error](src/Aembit/Errors/PostCredentialProvider2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2CredentialProvidersResponse, PostCredentialProvider2Error&gt;&gt; PostCredentialProvider2AsResult(PostCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5395,6 +7511,30 @@ catch (ApiException<PutCredentialProvider2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CredentialProviderV2.PutCredentialProvider2AsResult(new PutCredentialProvider2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2CredentialProvidersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5413,6 +7553,8 @@ catch (ApiException<PutCredentialProvider2Error> ex)
 **OnSuccess**: <code>[ApiV2CredentialProvidersResponse](src/Aembit/Models/AnyOf/ApiV2CredentialProvidersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutCredentialProvider2Error](src/Aembit/Errors/PutCredentialProvider2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2CredentialProvidersResponse, PutCredentialProvider2Error&gt;&gt; PutCredentialProvider2AsResult(PutCredentialProvider2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5465,6 +7607,30 @@ catch (ApiException<EdgeApiGetCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Credentials.EdgeApiGetCredentialsAsResult(new EdgeApiGetCredentialsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetGenericResponseDto(out var payload))
+    {
+        // TODO: Handle 'payload' of type GenericResponseDto
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5483,6 +7649,8 @@ catch (ApiException<EdgeApiGetCredentialsError> ex)
 **OnSuccess**: <code>[CredentialsResponse](src/Aembit/Models/CredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[EdgeApiGetCredentialsError](src/Aembit/Errors/EdgeApiGetCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CredentialsResponse, EdgeApiGetCredentialsError&gt;&gt; EdgeApiGetCredentialsAsResult(EdgeApiGetCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5537,6 +7705,29 @@ catch (ApiException<DeleteDiscoveryIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryIntegration.DeleteDiscoveryIntegrationAsResult(new DeleteDiscoveryIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5555,6 +7746,8 @@ catch (ApiException<DeleteDiscoveryIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteDiscoveryIntegrationError](src/Aembit/Errors/DeleteDiscoveryIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDiscoveryIntegrationError&gt;&gt; DeleteDiscoveryIntegrationAsResult(DeleteDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5606,6 +7799,33 @@ catch (ApiException<GetDiscoveryIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryIntegration.GetDiscoveryIntegrationAsResult(new GetDiscoveryIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DiscoveryIntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5624,6 +7844,8 @@ catch (ApiException<GetDiscoveryIntegrationError> ex)
 **OnSuccess**: <code>[DiscoveryIntegrationDto](src/Aembit/Models/DiscoveryIntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetDiscoveryIntegrationError](src/Aembit/Errors/GetDiscoveryIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DiscoveryIntegrationDto, GetDiscoveryIntegrationError&gt;&gt; GetDiscoveryIntegrationAsResult(GetDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5672,6 +7894,30 @@ catch (ApiException<GetDiscoveryIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryIntegration.GetDiscoveryIntegrationsAsResult(new GetDiscoveryIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DiscoveryIntegrationListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5690,6 +7936,8 @@ catch (ApiException<GetDiscoveryIntegrationsError> ex)
 **OnSuccess**: <code>[DiscoveryIntegrationListDto](src/Aembit/Models/DiscoveryIntegrationListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetDiscoveryIntegrationsError](src/Aembit/Errors/GetDiscoveryIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DiscoveryIntegrationListDto, GetDiscoveryIntegrationsError&gt;&gt; GetDiscoveryIntegrationsAsResult(GetDiscoveryIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5741,6 +7989,33 @@ catch (ApiException<PatchDiscoveryIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryIntegration.PatchDiscoveryIntegrationAsResult(new PatchDiscoveryIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DiscoveryIntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5759,6 +8034,8 @@ catch (ApiException<PatchDiscoveryIntegrationError> ex)
 **OnSuccess**: <code>[DiscoveryIntegrationDto](src/Aembit/Models/DiscoveryIntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchDiscoveryIntegrationError](src/Aembit/Errors/PatchDiscoveryIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DiscoveryIntegrationDto, PatchDiscoveryIntegrationError&gt;&gt; PatchDiscoveryIntegrationAsResult(PatchDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5807,6 +8084,30 @@ catch (ApiException<PostDiscoveryIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryIntegration.PostDiscoveryIntegrationAsResult(new PostDiscoveryIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DiscoveryIntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5825,6 +8126,8 @@ catch (ApiException<PostDiscoveryIntegrationError> ex)
 **OnSuccess**: <code>[DiscoveryIntegrationDto](src/Aembit/Models/DiscoveryIntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostDiscoveryIntegrationError](src/Aembit/Errors/PostDiscoveryIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DiscoveryIntegrationDto, PostDiscoveryIntegrationError&gt;&gt; PostDiscoveryIntegrationAsResult(PostDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5873,6 +8176,30 @@ catch (ApiException<PutDiscoveryIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryIntegration.PutDiscoveryIntegrationAsResult(new PutDiscoveryIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DiscoveryIntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5891,6 +8218,8 @@ catch (ApiException<PutDiscoveryIntegrationError> ex)
 **OnSuccess**: <code>[DiscoveryIntegrationDto](src/Aembit/Models/DiscoveryIntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutDiscoveryIntegrationError](src/Aembit/Errors/PutDiscoveryIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DiscoveryIntegrationDto, PutDiscoveryIntegrationError&gt;&gt; PutDiscoveryIntegrationAsResult(PutDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5930,6 +8259,24 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DiscoveryServerWorkloadDraft.GetApiAlphaServerWorkloadDraftsByIdAsResult(
+    new GetApiAlphaServerWorkloadDraftsByIdRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5948,6 +8295,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Aembit/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetApiAlphaServerWorkloadDraftsByIdAsResult(GetApiAlphaServerWorkloadDraftsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5997,6 +8346,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Health.GetHealthAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type HealthDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -6005,6 +8375,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[HealthDto](src/Aembit/Models/HealthDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Aembit/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;HealthDto, RawError&gt;&gt; GetHealthAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6059,6 +8431,29 @@ catch (ApiException<DeleteIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationApi.DeleteIntegrationAsResult(new DeleteIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6077,6 +8472,8 @@ catch (ApiException<DeleteIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteIntegrationError](src/Aembit/Errors/DeleteIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIntegrationError&gt;&gt; DeleteIntegrationAsResult(DeleteIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6128,6 +8525,33 @@ catch (ApiException<GetIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationApi.GetIntegrationAsResult(new GetIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6146,6 +8570,8 @@ catch (ApiException<GetIntegrationError> ex)
 **OnSuccess**: <code>[IntegrationDto](src/Aembit/Models/IntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIntegrationError](src/Aembit/Errors/GetIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IntegrationDto, GetIntegrationError&gt;&gt; GetIntegrationAsResult(GetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6194,6 +8620,30 @@ catch (ApiException<GetIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationApi.GetIntegrationsAsResult(new GetIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IntegrationDtoIntegrationListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6212,6 +8662,8 @@ catch (ApiException<GetIntegrationsError> ex)
 **OnSuccess**: <code>[IntegrationDtoIntegrationListDto](src/Aembit/Models/IntegrationDtoIntegrationListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIntegrationsError](src/Aembit/Errors/GetIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IntegrationDtoIntegrationListDto, GetIntegrationsError&gt;&gt; GetIntegrationsAsResult(GetIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6263,6 +8715,33 @@ catch (ApiException<PatchIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationApi.PatchIntegrationAsResult(new PatchIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6281,6 +8760,8 @@ catch (ApiException<PatchIntegrationError> ex)
 **OnSuccess**: <code>[IntegrationDto](src/Aembit/Models/IntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchIntegrationError](src/Aembit/Errors/PatchIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IntegrationDto, PatchIntegrationError&gt;&gt; PatchIntegrationAsResult(PatchIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6329,6 +8810,30 @@ catch (ApiException<PostIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationApi.PostIntegrationAsResult(new PostIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6347,6 +8852,8 @@ catch (ApiException<PostIntegrationError> ex)
 **OnSuccess**: <code>[IntegrationDto](src/Aembit/Models/IntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostIntegrationError](src/Aembit/Errors/PostIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IntegrationDto, PostIntegrationError&gt;&gt; PostIntegrationAsResult(PostIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6395,6 +8902,30 @@ catch (ApiException<PutIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationApi.PutIntegrationAsResult(new PutIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IntegrationDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6413,6 +8944,8 @@ catch (ApiException<PutIntegrationError> ex)
 **OnSuccess**: <code>[IntegrationDto](src/Aembit/Models/IntegrationDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutIntegrationError](src/Aembit/Errors/PutIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IntegrationDto, PutIntegrationError&gt;&gt; PutIntegrationAsResult(PutIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6467,6 +9000,29 @@ catch (ApiException<DeleteIntegration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationV2.DeleteIntegration2AsResult(new DeleteIntegration2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6485,6 +9041,8 @@ catch (ApiException<DeleteIntegration2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteIntegration2Error](src/Aembit/Errors/DeleteIntegration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIntegration2Error&gt;&gt; DeleteIntegration2AsResult(DeleteIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6536,6 +9094,33 @@ catch (ApiException<GetIntegration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationV2.GetIntegration2AsResult(new GetIntegration2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2IntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6554,6 +9139,8 @@ catch (ApiException<GetIntegration2Error> ex)
 **OnSuccess**: <code>[ApiV2IntegrationsResponse](src/Aembit/Models/AnyOf/ApiV2IntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIntegration2Error](src/Aembit/Errors/GetIntegration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2IntegrationsResponse, GetIntegration2Error&gt;&gt; GetIntegration2AsResult(GetIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6602,6 +9189,30 @@ catch (ApiException<GetIntegrations2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationV2.GetIntegrations2AsResult(new GetIntegrations2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IntegrationV2DtoIntegrationListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6620,6 +9231,8 @@ catch (ApiException<GetIntegrations2Error> ex)
 **OnSuccess**: <code>[IntegrationV2DtoIntegrationListDto](src/Aembit/Models/IntegrationV2DtoIntegrationListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIntegrations2Error](src/Aembit/Errors/GetIntegrations2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IntegrationV2DtoIntegrationListDto, GetIntegrations2Error&gt;&gt; GetIntegrations2AsResult(GetIntegrations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6671,6 +9284,33 @@ catch (ApiException<PatchIntegration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationV2.PatchIntegration2AsResult(new PatchIntegration2Request
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2IntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6689,6 +9329,8 @@ catch (ApiException<PatchIntegration2Error> ex)
 **OnSuccess**: <code>[ApiV2IntegrationsResponse](src/Aembit/Models/AnyOf/ApiV2IntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchIntegration2Error](src/Aembit/Errors/PatchIntegration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2IntegrationsResponse, PatchIntegration2Error&gt;&gt; PatchIntegration2AsResult(PatchIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6737,6 +9379,30 @@ catch (ApiException<PostIntegration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationV2.PostIntegration2AsResult(new PostIntegration2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2IntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6755,6 +9421,8 @@ catch (ApiException<PostIntegration2Error> ex)
 **OnSuccess**: <code>[ApiV2IntegrationsResponse](src/Aembit/Models/AnyOf/ApiV2IntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostIntegration2Error](src/Aembit/Errors/PostIntegration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2IntegrationsResponse, PostIntegration2Error&gt;&gt; PostIntegration2AsResult(PostIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6803,6 +9471,30 @@ catch (ApiException<PutIntegration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationV2.PutIntegration2AsResult(new PutIntegration2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV2IntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6821,6 +9513,8 @@ catch (ApiException<PutIntegration2Error> ex)
 **OnSuccess**: <code>[ApiV2IntegrationsResponse](src/Aembit/Models/AnyOf/ApiV2IntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutIntegration2Error](src/Aembit/Errors/PutIntegration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV2IntegrationsResponse, PutIntegration2Error&gt;&gt; PutIntegration2AsResult(PutIntegration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6875,6 +9569,29 @@ catch (ApiException<DeleteLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.DeleteLogStreamAsResult(new DeleteLogStreamRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6893,6 +9610,8 @@ catch (ApiException<DeleteLogStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteLogStreamError](src/Aembit/Errors/DeleteLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLogStreamError&gt;&gt; DeleteLogStreamAsResult(DeleteLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6944,6 +9663,33 @@ catch (ApiException<GetLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.GetLogStreamAsResult(new GetLogStreamRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1LogStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6962,6 +9708,8 @@ catch (ApiException<GetLogStreamError> ex)
 **OnSuccess**: <code>[ApiV1LogStreamsResponse](src/Aembit/Models/AnyOf/ApiV1LogStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetLogStreamError](src/Aembit/Errors/GetLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1LogStreamsResponse, GetLogStreamError&gt;&gt; GetLogStreamAsResult(GetLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7010,6 +9758,30 @@ catch (ApiException<GetLogStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.GetLogStreamsAsResult(new GetLogStreamsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LogStreamListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7028,6 +9800,8 @@ catch (ApiException<GetLogStreamsError> ex)
 **OnSuccess**: <code>[LogStreamListDto](src/Aembit/Models/LogStreamListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetLogStreamsError](src/Aembit/Errors/GetLogStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LogStreamListDto, GetLogStreamsError&gt;&gt; GetLogStreamsAsResult(GetLogStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7079,6 +9853,33 @@ catch (ApiException<PatchLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.PatchLogStreamAsResult(new PatchLogStreamRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1LogStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7097,6 +9898,8 @@ catch (ApiException<PatchLogStreamError> ex)
 **OnSuccess**: <code>[ApiV1LogStreamsResponse](src/Aembit/Models/AnyOf/ApiV1LogStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchLogStreamError](src/Aembit/Errors/PatchLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1LogStreamsResponse, PatchLogStreamError&gt;&gt; PatchLogStreamAsResult(PatchLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7145,6 +9948,30 @@ catch (ApiException<PostLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.PostLogStreamAsResult(new PostLogStreamRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1LogStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7163,6 +9990,8 @@ catch (ApiException<PostLogStreamError> ex)
 **OnSuccess**: <code>[ApiV1LogStreamsResponse](src/Aembit/Models/AnyOf/ApiV1LogStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostLogStreamError](src/Aembit/Errors/PostLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1LogStreamsResponse, PostLogStreamError&gt;&gt; PostLogStreamAsResult(PostLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7211,6 +10040,30 @@ catch (ApiException<PutLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.PutLogStreamAsResult(new PutLogStreamRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1LogStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7229,6 +10082,8 @@ catch (ApiException<PutLogStreamError> ex)
 **OnSuccess**: <code>[ApiV1LogStreamsResponse](src/Aembit/Models/AnyOf/ApiV1LogStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutLogStreamError](src/Aembit/Errors/PutLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1LogStreamsResponse, PutLogStreamError&gt;&gt; PutLogStreamAsResult(PutLogStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7281,6 +10136,30 @@ catch (ApiException<PutMfaSignonPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MfaSignOnPolicy.PutMfaSignonPolicyAsResult(new PutMfaSignonPolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MfaSignInPolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7299,6 +10178,8 @@ catch (ApiException<PutMfaSignonPolicyError> ex)
 **OnSuccess**: <code>[MfaSignInPolicyDto](src/Aembit/Models/MfaSignInPolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutMfaSignonPolicyError](src/Aembit/Errors/PutMfaSignonPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MfaSignInPolicyDto, PutMfaSignonPolicyError&gt;&gt; PutMfaSignonPolicyAsResult(PutMfaSignonPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7351,6 +10232,30 @@ catch (ApiException<GetComplianceSettings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.GetComplianceSettings2AsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SettingDto>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -7359,6 +10264,8 @@ catch (ApiException<GetComplianceSettings2Error> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SettingDto](src/Aembit/Models/SettingDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetComplianceSettings2Error](src/Aembit/Errors/GetComplianceSettings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SettingDto&gt;, GetComplianceSettings2Error&gt;&gt; GetComplianceSettings2AsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7397,6 +10304,30 @@ catch (ApiException<UpdateComplianceSetting2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.UpdateComplianceSetting2AsResult(new UpdateComplianceSetting2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SettingDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7415,6 +10346,8 @@ catch (ApiException<UpdateComplianceSetting2Error> ex)
 **OnSuccess**: <code>[SettingDto](src/Aembit/Models/SettingDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[UpdateComplianceSetting2Error](src/Aembit/Errors/UpdateComplianceSetting2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SettingDto, UpdateComplianceSetting2Error&gt;&gt; UpdateComplianceSetting2AsResult(UpdateComplianceSetting2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7469,6 +10402,29 @@ catch (ApiException<DeleteResourceSetIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceSet.DeleteResourceSetIntegrationAsResult(new DeleteResourceSetIntegrationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7487,6 +10443,8 @@ catch (ApiException<DeleteResourceSetIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteResourceSetIntegrationError](src/Aembit/Errors/DeleteResourceSetIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteResourceSetIntegrationError&gt;&gt; DeleteResourceSetIntegrationAsResult(DeleteResourceSetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7538,6 +10496,33 @@ catch (ApiException<GetResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceSet.GetResourceSetAsResult(new GetResourceSetRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResourceSetDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7556,6 +10541,8 @@ catch (ApiException<GetResourceSetError> ex)
 **OnSuccess**: <code>[ResourceSetDto](src/Aembit/Models/ResourceSetDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetResourceSetError](src/Aembit/Errors/GetResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResourceSetDto, GetResourceSetError&gt;&gt; GetResourceSetAsResult(GetResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7604,6 +10591,30 @@ catch (ApiException<GetResourceSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceSet.GetResourceSetsAsResult(new GetResourceSetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResourceSetDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7622,6 +10633,8 @@ catch (ApiException<GetResourceSetsError> ex)
 **OnSuccess**: <code>[ResourceSetDtoListDto](src/Aembit/Models/ResourceSetDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetResourceSetsError](src/Aembit/Errors/GetResourceSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResourceSetDtoListDto, GetResourceSetsError&gt;&gt; GetResourceSetsAsResult(GetResourceSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7673,6 +10686,33 @@ catch (ApiException<PatchResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceSet.PatchResourceSetAsResult(new PatchResourceSetRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResourceSetDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7691,6 +10731,8 @@ catch (ApiException<PatchResourceSetError> ex)
 **OnSuccess**: <code>[ResourceSetDto](src/Aembit/Models/ResourceSetDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchResourceSetError](src/Aembit/Errors/PatchResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResourceSetDto, PatchResourceSetError&gt;&gt; PatchResourceSetAsResult(PatchResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7739,6 +10781,30 @@ catch (ApiException<PostResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceSet.PostResourceSetAsResult(new PostResourceSetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResourceSetDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7757,6 +10823,8 @@ catch (ApiException<PostResourceSetError> ex)
 **OnSuccess**: <code>[ResourceSetDto](src/Aembit/Models/ResourceSetDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostResourceSetError](src/Aembit/Errors/PostResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResourceSetDto, PostResourceSetError&gt;&gt; PostResourceSetAsResult(PostResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7805,6 +10873,30 @@ catch (ApiException<PutResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceSet.PutResourceSetAsResult(new PutResourceSetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResourceSetDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7823,6 +10915,8 @@ catch (ApiException<PutResourceSetError> ex)
 **OnSuccess**: <code>[ResourceSetDto](src/Aembit/Models/ResourceSetDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutResourceSetError](src/Aembit/Errors/PutResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResourceSetDto, PutResourceSetError&gt;&gt; PutResourceSetAsResult(PutResourceSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7874,6 +10968,29 @@ catch (ApiException<DeleteRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.DeleteRoleAsResult(new DeleteRoleRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7892,6 +11009,8 @@ catch (ApiException<DeleteRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteRoleError](src/Aembit/Errors/DeleteRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRoleError&gt;&gt; DeleteRoleAsResult(DeleteRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7943,6 +11062,33 @@ catch (ApiException<GetRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.GetRoleAsResult(new GetRoleRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoleDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7961,6 +11107,8 @@ catch (ApiException<GetRoleError> ex)
 **OnSuccess**: <code>[RoleDto](src/Aembit/Models/RoleDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetRoleError](src/Aembit/Errors/GetRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoleDto, GetRoleError&gt;&gt; GetRoleAsResult(GetRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8009,6 +11157,30 @@ catch (ApiException<GetRolesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.GetRolesAsResult(new GetRolesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoleListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8027,6 +11199,8 @@ catch (ApiException<GetRolesError> ex)
 **OnSuccess**: <code>[RoleListDto](src/Aembit/Models/RoleListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetRolesError](src/Aembit/Errors/GetRolesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoleListDto, GetRolesError&gt;&gt; GetRolesAsResult(GetRolesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8074,6 +11248,29 @@ catch (ApiException<PatchRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.PatchRoleAsResult(new PatchRoleRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8092,6 +11289,8 @@ catch (ApiException<PatchRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchRoleError](src/Aembit/Errors/PatchRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PatchRoleError&gt;&gt; PatchRoleAsResult(PatchRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8140,6 +11339,30 @@ catch (ApiException<PostRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.PostRoleAsResult(new PostRoleRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoleDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8158,6 +11381,8 @@ catch (ApiException<PostRoleError> ex)
 **OnSuccess**: <code>[RoleDto](src/Aembit/Models/RoleDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostRoleError](src/Aembit/Errors/PostRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoleDto, PostRoleError&gt;&gt; PostRoleAsResult(PostRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8206,6 +11431,30 @@ catch (ApiException<PutRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Role.PutRoleAsResult(new PutRoleRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoleDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8224,6 +11473,8 @@ catch (ApiException<PutRoleError> ex)
 **OnSuccess**: <code>[RoleDto](src/Aembit/Models/RoleDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutRoleError](src/Aembit/Errors/PutRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoleDto, PutRoleError&gt;&gt; PutRoleAsResult(PutRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8279,6 +11530,33 @@ catch (ApiException<GetRoutingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routing.GetRoutingAsResult(new GetRoutingRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoutingDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8297,6 +11575,8 @@ catch (ApiException<GetRoutingError> ex)
 **OnSuccess**: <code>[RoutingDto](src/Aembit/Models/RoutingDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetRoutingError](src/Aembit/Errors/GetRoutingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoutingDto, GetRoutingError&gt;&gt; GetRoutingAsResult(GetRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8345,6 +11625,30 @@ catch (ApiException<GetRoutingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routing.GetRoutingsAsResult(new GetRoutingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoutingDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8363,6 +11667,8 @@ catch (ApiException<GetRoutingsError> ex)
 **OnSuccess**: <code>[RoutingDtoListDto](src/Aembit/Models/RoutingDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetRoutingsError](src/Aembit/Errors/GetRoutingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoutingDtoListDto, GetRoutingsError&gt;&gt; GetRoutingsAsResult(GetRoutingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8414,6 +11720,33 @@ catch (ApiException<PatchRoutingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routing.PatchRoutingAsResult(new PatchRoutingRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoutingDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8432,6 +11765,8 @@ catch (ApiException<PatchRoutingError> ex)
 **OnSuccess**: <code>[RoutingDto](src/Aembit/Models/RoutingDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchRoutingError](src/Aembit/Errors/PatchRoutingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoutingDto, PatchRoutingError&gt;&gt; PatchRoutingAsResult(PatchRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8480,6 +11815,30 @@ catch (ApiException<PostRoutingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routing.PostRoutingAsResult(new PostRoutingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoutingDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8498,6 +11857,8 @@ catch (ApiException<PostRoutingError> ex)
 **OnSuccess**: <code>[RoutingDto](src/Aembit/Models/RoutingDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostRoutingError](src/Aembit/Errors/PostRoutingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoutingDto, PostRoutingError&gt;&gt; PostRoutingAsResult(PostRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8546,6 +11907,30 @@ catch (ApiException<PutRoutingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routing.PutRoutingAsResult(new PutRoutingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RoutingDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8564,6 +11949,8 @@ catch (ApiException<PutRoutingError> ex)
 **OnSuccess**: <code>[RoutingDto](src/Aembit/Models/RoutingDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutRoutingError](src/Aembit/Errors/PutRoutingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RoutingDto, PutRoutingError&gt;&gt; PutRoutingAsResult(PutRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8618,6 +12005,29 @@ catch (ApiException<DeleteIdentityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.DeleteIdentityProviderAsResult(new DeleteIdentityProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8636,6 +12046,8 @@ catch (ApiException<DeleteIdentityProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteIdentityProviderError](src/Aembit/Errors/DeleteIdentityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIdentityProviderError&gt;&gt; DeleteIdentityProviderAsResult(DeleteIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8687,6 +12099,33 @@ catch (ApiException<GetIdentityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.GetIdentityProviderAsResult(new GetIdentityProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1SsoIdpsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8705,6 +12144,8 @@ catch (ApiException<GetIdentityProviderError> ex)
 **OnSuccess**: <code>[ApiV1SsoIdpsResponse](src/Aembit/Models/AnyOf/ApiV1SsoIdpsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIdentityProviderError](src/Aembit/Errors/GetIdentityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1SsoIdpsResponse, GetIdentityProviderError&gt;&gt; GetIdentityProviderAsResult(GetIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8754,6 +12195,31 @@ catch (ApiException<GetIdentityProviderVerificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.GetIdentityProviderVerificationAsResult(
+    new GetIdentityProviderVerificationRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8772,6 +12238,8 @@ catch (ApiException<GetIdentityProviderVerificationError> ex)
 **OnSuccess**: <code>[GenericResponseDto](src/Aembit/Models/GenericResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIdentityProviderVerificationError](src/Aembit/Errors/GetIdentityProviderVerificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponseDto, GetIdentityProviderVerificationError&gt;&gt; GetIdentityProviderVerificationAsResult(GetIdentityProviderVerificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8820,6 +12288,30 @@ catch (ApiException<GetIdentityProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.GetIdentityProvidersAsResult(new GetIdentityProvidersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SsoIdentityProviderDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8838,6 +12330,8 @@ catch (ApiException<GetIdentityProvidersError> ex)
 **OnSuccess**: <code>[SsoIdentityProviderDtoListDto](src/Aembit/Models/SsoIdentityProviderDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetIdentityProvidersError](src/Aembit/Errors/GetIdentityProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SsoIdentityProviderDtoListDto, GetIdentityProvidersError&gt;&gt; GetIdentityProvidersAsResult(GetIdentityProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8889,6 +12383,33 @@ catch (ApiException<PatchIdentityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.PatchIdentityProviderAsResult(new PatchIdentityProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1SsoIdpsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8907,6 +12428,8 @@ catch (ApiException<PatchIdentityProviderError> ex)
 **OnSuccess**: <code>[ApiV1SsoIdpsResponse](src/Aembit/Models/AnyOf/ApiV1SsoIdpsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchIdentityProviderError](src/Aembit/Errors/PatchIdentityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1SsoIdpsResponse, PatchIdentityProviderError&gt;&gt; PatchIdentityProviderAsResult(PatchIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8955,6 +12478,30 @@ catch (ApiException<PostIdentityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.PostIdentityProviderAsResult(new PostIdentityProviderRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1SsoIdpsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8973,6 +12520,8 @@ catch (ApiException<PostIdentityProviderError> ex)
 **OnSuccess**: <code>[ApiV1SsoIdpsResponse](src/Aembit/Models/AnyOf/ApiV1SsoIdpsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostIdentityProviderError](src/Aembit/Errors/PostIdentityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1SsoIdpsResponse, PostIdentityProviderError&gt;&gt; PostIdentityProviderAsResult(PostIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9021,6 +12570,30 @@ catch (ApiException<PutIdentityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoIdentityProvider.PutIdentityProviderAsResult(new PutIdentityProviderRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiV1SsoIdpsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9039,6 +12612,8 @@ catch (ApiException<PutIdentityProviderError> ex)
 **OnSuccess**: <code>[ApiV1SsoIdpsResponse](src/Aembit/Models/AnyOf/ApiV1SsoIdpsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutIdentityProviderError](src/Aembit/Errors/PutIdentityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiV1SsoIdpsResponse, PutIdentityProviderError&gt;&gt; PutIdentityProviderAsResult(PutIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9091,6 +12666,30 @@ catch (ApiException<PutSsoSignonPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SsoSignOnPolicy.PutSsoSignonPolicyAsResult(new PutSsoSignonPolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SsoSignInPolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9109,6 +12708,8 @@ catch (ApiException<PutSsoSignonPolicyError> ex)
 **OnSuccess**: <code>[SsoSignInPolicyDto](src/Aembit/Models/SsoSignInPolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutSsoSignonPolicyError](src/Aembit/Errors/PutSsoSignonPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SsoSignInPolicyDto, PutSsoSignonPolicyError&gt;&gt; PutSsoSignonPolicyAsResult(PutSsoSignonPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9163,6 +12764,29 @@ catch (ApiException<DeleteServerWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerWorkload.DeleteServerWorkloadAsResult(new DeleteServerWorkloadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9181,6 +12805,8 @@ catch (ApiException<DeleteServerWorkloadError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteServerWorkloadError](src/Aembit/Errors/DeleteServerWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServerWorkloadError&gt;&gt; DeleteServerWorkloadAsResult(DeleteServerWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9232,6 +12858,33 @@ catch (ApiException<GetServerWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerWorkload.GetServerWorkloadAsResult(new GetServerWorkloadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServerWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9250,6 +12903,8 @@ catch (ApiException<GetServerWorkloadError> ex)
 **OnSuccess**: <code>[ServerWorkloadExternalDto](src/Aembit/Models/ServerWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetServerWorkloadError](src/Aembit/Errors/GetServerWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServerWorkloadExternalDto, GetServerWorkloadError&gt;&gt; GetServerWorkloadAsResult(GetServerWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9298,6 +12953,30 @@ catch (ApiException<GetServerWorkloadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerWorkload.GetServerWorkloadsAsResult(new GetServerWorkloadsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServerWorkloadListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9316,6 +12995,8 @@ catch (ApiException<GetServerWorkloadsError> ex)
 **OnSuccess**: <code>[ServerWorkloadListDto](src/Aembit/Models/ServerWorkloadListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetServerWorkloadsError](src/Aembit/Errors/GetServerWorkloadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServerWorkloadListDto, GetServerWorkloadsError&gt;&gt; GetServerWorkloadsAsResult(GetServerWorkloadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9367,6 +13048,33 @@ catch (ApiException<PatchServerWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerWorkload.PatchServerWorkloadAsResult(new PatchServerWorkloadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServerWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9385,6 +13093,8 @@ catch (ApiException<PatchServerWorkloadError> ex)
 **OnSuccess**: <code>[ServerWorkloadExternalDto](src/Aembit/Models/ServerWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchServerWorkloadError](src/Aembit/Errors/PatchServerWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServerWorkloadExternalDto, PatchServerWorkloadError&gt;&gt; PatchServerWorkloadAsResult(PatchServerWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9433,6 +13143,30 @@ catch (ApiException<PostServerWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerWorkload.PostServerWorkloadAsResult(new PostServerWorkloadRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServerWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9451,6 +13185,8 @@ catch (ApiException<PostServerWorkloadError> ex)
 **OnSuccess**: <code>[ServerWorkloadExternalDto](src/Aembit/Models/ServerWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostServerWorkloadError](src/Aembit/Errors/PostServerWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServerWorkloadExternalDto, PostServerWorkloadError&gt;&gt; PostServerWorkloadAsResult(PostServerWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9499,6 +13235,30 @@ catch (ApiException<PutServerWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerWorkload.PutServerWorkloadAsResult(new PutServerWorkloadRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServerWorkloadExternalDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9517,6 +13277,8 @@ catch (ApiException<PutServerWorkloadError> ex)
 **OnSuccess**: <code>[ServerWorkloadExternalDto](src/Aembit/Models/ServerWorkloadExternalDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutServerWorkloadError](src/Aembit/Errors/PutServerWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServerWorkloadExternalDto, PutServerWorkloadError&gt;&gt; PutServerWorkloadAsResult(PutServerWorkloadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9569,6 +13331,30 @@ catch (ApiException<GetSignonPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SignOnPolicy.GetSignonPolicyAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSignInPolicyDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -9577,6 +13363,8 @@ catch (ApiException<GetSignonPolicyError> ex)
 **OnSuccess**: <code>[GetSignInPolicyDto](src/Aembit/Models/GetSignInPolicyDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetSignonPolicyError](src/Aembit/Errors/GetSignonPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSignInPolicyDto, GetSignonPolicyError&gt;&gt; GetSignonPolicyAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9629,6 +13417,27 @@ catch (ApiException<DeleteStandaloneCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneCertificateAuthority.DeleteStandaloneCertificateAuthorityAsResult(
+    new DeleteStandaloneCertificateAuthorityRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9647,6 +13456,8 @@ catch (ApiException<DeleteStandaloneCertificateAuthorityError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteStandaloneCertificateAuthorityError](src/Aembit/Errors/DeleteStandaloneCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteStandaloneCertificateAuthorityError&gt;&gt; DeleteStandaloneCertificateAuthorityAsResult(DeleteStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9696,6 +13507,31 @@ catch (ApiException<GetStandaloneCertificateAuthoritiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneCertificateAuthority.GetStandaloneCertificateAuthoritiesAsResult(
+    new GetStandaloneCertificateAuthoritiesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StandaloneCertificateResponseDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9714,6 +13550,8 @@ catch (ApiException<GetStandaloneCertificateAuthoritiesError> ex)
 **OnSuccess**: <code>[StandaloneCertificateResponseDtoListDto](src/Aembit/Models/StandaloneCertificateResponseDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetStandaloneCertificateAuthoritiesError](src/Aembit/Errors/GetStandaloneCertificateAuthoritiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StandaloneCertificateResponseDtoListDto, GetStandaloneCertificateAuthoritiesError&gt;&gt; GetStandaloneCertificateAuthoritiesAsResult(GetStandaloneCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9763,6 +13601,31 @@ catch (ApiException<GetStandaloneCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneCertificateAuthority.GetStandaloneCertificateAuthorityAsResult(
+    new GetStandaloneCertificateAuthorityRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StandaloneCertificateResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9781,6 +13644,8 @@ catch (ApiException<GetStandaloneCertificateAuthorityError> ex)
 **OnSuccess**: <code>[StandaloneCertificateResponseDto](src/Aembit/Models/StandaloneCertificateResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetStandaloneCertificateAuthorityError](src/Aembit/Errors/GetStandaloneCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StandaloneCertificateResponseDto, GetStandaloneCertificateAuthorityError&gt;&gt; GetStandaloneCertificateAuthorityAsResult(GetStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9830,6 +13695,31 @@ catch (ApiException<PatchStandaloneCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneCertificateAuthority.PatchStandaloneCertificateAuthorityAsResult(
+    new PatchStandaloneCertificateAuthorityRequest { Id = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StandaloneCertificateResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9848,6 +13738,8 @@ catch (ApiException<PatchStandaloneCertificateAuthorityError> ex)
 **OnSuccess**: <code>[StandaloneCertificateResponseDto](src/Aembit/Models/StandaloneCertificateResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchStandaloneCertificateAuthorityError](src/Aembit/Errors/PatchStandaloneCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StandaloneCertificateResponseDto, PatchStandaloneCertificateAuthorityError&gt;&gt; PatchStandaloneCertificateAuthorityAsResult(PatchStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9897,6 +13789,31 @@ catch (ApiException<PostStandaloneCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneCertificateAuthority.PostStandaloneCertificateAuthorityAsResult(
+    new PostStandaloneCertificateAuthorityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StandaloneCertificateResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9915,6 +13832,8 @@ catch (ApiException<PostStandaloneCertificateAuthorityError> ex)
 **OnSuccess**: <code>[StandaloneCertificateResponseDto](src/Aembit/Models/StandaloneCertificateResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostStandaloneCertificateAuthorityError](src/Aembit/Errors/PostStandaloneCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StandaloneCertificateResponseDto, PostStandaloneCertificateAuthorityError&gt;&gt; PostStandaloneCertificateAuthorityAsResult(PostStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9964,6 +13883,31 @@ catch (ApiException<PutStandaloneCertificateAuthorityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneCertificateAuthority.PutStandaloneCertificateAuthorityAsResult(
+    new PutStandaloneCertificateAuthorityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StandaloneCertificateResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9982,6 +13926,8 @@ catch (ApiException<PutStandaloneCertificateAuthorityError> ex)
 **OnSuccess**: <code>[StandaloneCertificateResponseDto](src/Aembit/Models/StandaloneCertificateResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutStandaloneCertificateAuthorityError](src/Aembit/Errors/PutStandaloneCertificateAuthorityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StandaloneCertificateResponseDto, PutStandaloneCertificateAuthorityError&gt;&gt; PutStandaloneCertificateAuthorityAsResult(PutStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10033,6 +13979,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StandaloneTlsDecrypt.StandaloneRootCaAsResult(new StandaloneRootCaRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10051,6 +14017,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Aembit/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; StandaloneRootCaAsResult(StandaloneRootCaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10099,6 +14067,23 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TlsDecrypt.RootCaAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -10107,6 +14092,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Aembit/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; RootCaAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10161,6 +14148,29 @@ catch (ApiException<DeleteTrustProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProvider.DeleteTrustProviderAsResult(new DeleteTrustProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10179,6 +14189,8 @@ catch (ApiException<DeleteTrustProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteTrustProviderError](src/Aembit/Errors/DeleteTrustProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteTrustProviderError&gt;&gt; DeleteTrustProviderAsResult(DeleteTrustProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10230,6 +14242,33 @@ catch (ApiException<GetTrustProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProvider.GetTrustProviderAsResult(new GetTrustProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10248,6 +14287,8 @@ catch (ApiException<GetTrustProviderError> ex)
 **OnSuccess**: <code>[TrustProviderDto](src/Aembit/Models/TrustProviderDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetTrustProviderError](src/Aembit/Errors/GetTrustProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderDto, GetTrustProviderError&gt;&gt; GetTrustProviderAsResult(GetTrustProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10296,6 +14337,30 @@ catch (ApiException<GetTrustProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProvider.GetTrustProvidersAsResult(new GetTrustProvidersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10314,6 +14379,8 @@ catch (ApiException<GetTrustProvidersError> ex)
 **OnSuccess**: <code>[TrustProviderListDto](src/Aembit/Models/TrustProviderListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetTrustProvidersError](src/Aembit/Errors/GetTrustProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderListDto, GetTrustProvidersError&gt;&gt; GetTrustProvidersAsResult(GetTrustProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10365,6 +14432,33 @@ catch (ApiException<PatchTrustProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProvider.PatchTrustProviderAsResult(new PatchTrustProviderRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10383,6 +14477,8 @@ catch (ApiException<PatchTrustProviderError> ex)
 **OnSuccess**: <code>[TrustProviderDto](src/Aembit/Models/TrustProviderDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchTrustProviderError](src/Aembit/Errors/PatchTrustProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderDto, PatchTrustProviderError&gt;&gt; PatchTrustProviderAsResult(PatchTrustProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10431,6 +14527,30 @@ catch (ApiException<PostTrustProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProvider.PostTrustProviderAsResult(new PostTrustProviderRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10449,6 +14569,8 @@ catch (ApiException<PostTrustProviderError> ex)
 **OnSuccess**: <code>[TrustProviderDto](src/Aembit/Models/TrustProviderDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostTrustProviderError](src/Aembit/Errors/PostTrustProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderDto, PostTrustProviderError&gt;&gt; PostTrustProviderAsResult(PostTrustProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10497,6 +14619,30 @@ catch (ApiException<PutTrustProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProvider.PutTrustProviderAsResult(new PutTrustProviderRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10515,6 +14661,8 @@ catch (ApiException<PutTrustProviderError> ex)
 **OnSuccess**: <code>[TrustProviderDto](src/Aembit/Models/TrustProviderDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutTrustProviderError](src/Aembit/Errors/PutTrustProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderDto, PutTrustProviderError&gt;&gt; PutTrustProviderAsResult(PutTrustProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10570,6 +14718,30 @@ catch (ApiException<DeleteTrustProviderSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProviderSecret.DeleteTrustProviderSecretAsResult(new DeleteTrustProviderSecretRequest
+{
+    TpId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SecretId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10588,6 +14760,8 @@ catch (ApiException<DeleteTrustProviderSecretError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteTrustProviderSecretError](src/Aembit/Errors/DeleteTrustProviderSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteTrustProviderSecretError&gt;&gt; DeleteTrustProviderSecretAsResult(DeleteTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10640,6 +14814,34 @@ catch (ApiException<GetTrustProviderSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProviderSecret.GetTrustProviderSecretAsResult(new GetTrustProviderSecretRequest
+{
+    TpId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SecretId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10658,6 +14860,8 @@ catch (ApiException<GetTrustProviderSecretError> ex)
 **OnSuccess**: <code>[TrustProviderDto](src/Aembit/Models/TrustProviderDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetTrustProviderSecretError](src/Aembit/Errors/GetTrustProviderSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderDto, GetTrustProviderSecretError&gt;&gt; GetTrustProviderSecretAsResult(GetTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10709,6 +14913,33 @@ catch (ApiException<GetTrustProvidersSecretsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProviderSecret.GetTrustProvidersSecretsAsResult(new GetTrustProvidersSecretsRequest
+{
+    TpId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderSecretDtoListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10727,6 +14958,8 @@ catch (ApiException<GetTrustProvidersSecretsError> ex)
 **OnSuccess**: <code>[TrustProviderSecretDtoListDto](src/Aembit/Models/TrustProviderSecretDtoListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetTrustProvidersSecretsError](src/Aembit/Errors/GetTrustProvidersSecretsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderSecretDtoListDto, GetTrustProvidersSecretsError&gt;&gt; GetTrustProvidersSecretsAsResult(GetTrustProvidersSecretsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10778,6 +15011,33 @@ catch (ApiException<PostTrustProviderSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrustProviderSecret.PostTrustProviderSecretAsResult(new PostTrustProviderSecretRequest
+{
+    TpId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrustProviderSecretDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10796,6 +15056,8 @@ catch (ApiException<PostTrustProviderSecretError> ex)
 **OnSuccess**: <code>[TrustProviderSecretDto](src/Aembit/Models/TrustProviderSecretDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostTrustProviderSecretError](src/Aembit/Errors/PostTrustProviderSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrustProviderSecretDto, PostTrustProviderSecretError&gt;&gt; PostTrustProviderSecretAsResult(PostTrustProviderSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10847,6 +15109,29 @@ catch (ApiException<DeleteUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.DeleteUserAsResult(new DeleteUserRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10865,6 +15150,8 @@ catch (ApiException<DeleteUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[DeleteUserError](src/Aembit/Errors/DeleteUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUserError&gt;&gt; DeleteUserAsResult(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10916,6 +15203,33 @@ catch (ApiException<GetUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.GetUserAsResult(new GetUserRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UserDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10934,6 +15248,8 @@ catch (ApiException<GetUserError> ex)
 **OnSuccess**: <code>[UserDto](src/Aembit/Models/UserDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetUserError](src/Aembit/Errors/GetUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UserDto, GetUserError&gt;&gt; GetUserAsResult(GetUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10982,6 +15298,30 @@ catch (ApiException<GetUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.GetUsersAsResult(new GetUsersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UserListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11000,6 +15340,8 @@ catch (ApiException<GetUsersError> ex)
 **OnSuccess**: <code>[UserListDto](src/Aembit/Models/UserListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetUsersError](src/Aembit/Errors/GetUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UserListDto, GetUsersError&gt;&gt; GetUsersAsResult(GetUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11051,6 +15393,33 @@ catch (ApiException<PatchUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.PatchUserAsResult(new PatchUserRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UserDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11069,6 +15438,8 @@ catch (ApiException<PatchUserError> ex)
 **OnSuccess**: <code>[UserDto](src/Aembit/Models/UserDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PatchUserError](src/Aembit/Errors/PatchUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UserDto, PatchUserError&gt;&gt; PatchUserAsResult(PatchUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11117,6 +15488,30 @@ catch (ApiException<PostUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.PostUserAsResult(new PostUserRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UserDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11135,6 +15530,8 @@ catch (ApiException<PostUserError> ex)
 **OnSuccess**: <code>[UserDto](src/Aembit/Models/UserDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostUserError](src/Aembit/Errors/PostUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UserDto, PostUserError&gt;&gt; PostUserAsResult(PostUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11186,6 +15583,33 @@ catch (ApiException<PostUserUnlockError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.PostUserUnlockAsResult(new PostUserUnlockRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11204,6 +15628,8 @@ catch (ApiException<PostUserUnlockError> ex)
 **OnSuccess**: <code>[GenericResponseDto](src/Aembit/Models/GenericResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PostUserUnlockError](src/Aembit/Errors/PostUserUnlockError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponseDto, PostUserUnlockError&gt;&gt; PostUserUnlockAsResult(PostUserUnlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11252,6 +15678,30 @@ catch (ApiException<PutUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.User.PutUserAsResult(new PutUserRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UserDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11270,6 +15720,8 @@ catch (ApiException<PutUserError> ex)
 **OnSuccess**: <code>[UserDto](src/Aembit/Models/UserDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[PutUserError](src/Aembit/Errors/PutUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UserDto, PutUserError&gt;&gt; PutUserAsResult(PutUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11325,6 +15777,33 @@ catch (ApiException<GetWorkloadEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadEvent.GetWorkloadEventAsResult(new GetWorkloadEventRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EventDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11343,6 +15822,8 @@ catch (ApiException<GetWorkloadEventError> ex)
 **OnSuccess**: <code>[EventDto](src/Aembit/Models/EventDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetWorkloadEventError](src/Aembit/Errors/GetWorkloadEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EventDto, GetWorkloadEventError&gt;&gt; GetWorkloadEventAsResult(GetWorkloadEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11391,6 +15872,30 @@ catch (ApiException<GetWorkloadEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadEvent.GetWorkloadEventsAsResult(new GetWorkloadEventsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EventListDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11409,6 +15914,8 @@ catch (ApiException<GetWorkloadEventsError> ex)
 **OnSuccess**: <code>[EventListDto](src/Aembit/Models/EventListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Aembit/Core/Exceptions/ApiException.cs)&lt;[GetWorkloadEventsError](src/Aembit/Errors/GetWorkloadEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EventListDto, GetWorkloadEventsError&gt;&gt; GetWorkloadEventsAsResult(GetWorkloadEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

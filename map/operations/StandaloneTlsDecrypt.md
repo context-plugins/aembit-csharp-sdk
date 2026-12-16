@@ -11,6 +11,7 @@ Accessor: `client.StandaloneTlsDecrypt` · Source: `src/Aembit/Api/StandaloneTls
 - **Signature**: `StandaloneRootCa(StandaloneRootCaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> StandaloneRootCaAsResult(StandaloneRootCaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

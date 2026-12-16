@@ -11,6 +11,7 @@ Accessor: `client.StandaloneCertificateAuthority` · Source: `src/Aembit/Api/Sta
 - **Signature**: `DeleteStandaloneCertificateAuthority(DeleteStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteStandaloneCertificateAuthorityError>> DeleteStandaloneCertificateAuthorityAsResult(DeleteStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteStandaloneCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.StandaloneCertificateAuthority` · Source: `src/Aembit/Api/Sta
 - **Signature**: `GetStandaloneCertificateAuthorities(GetStandaloneCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `StandaloneCertificateResponseDtoListDto`
+- **Result**: `Task<ApiResult<StandaloneCertificateResponseDtoListDto, GetStandaloneCertificateAuthoritiesError>> GetStandaloneCertificateAuthoritiesAsResult(GetStandaloneCertificateAuthoritiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStandaloneCertificateAuthoritiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.StandaloneCertificateAuthority` · Source: `src/Aembit/Api/Sta
 - **Signature**: `GetStandaloneCertificateAuthority(GetStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `StandaloneCertificateResponseDto`
+- **Result**: `Task<ApiResult<StandaloneCertificateResponseDto, GetStandaloneCertificateAuthorityError>> GetStandaloneCertificateAuthorityAsResult(GetStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStandaloneCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.StandaloneCertificateAuthority` · Source: `src/Aembit/Api/Sta
 - **Signature**: `PatchStandaloneCertificateAuthority(PatchStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `StandaloneCertificateResponseDto`
+- **Result**: `Task<ApiResult<StandaloneCertificateResponseDto, PatchStandaloneCertificateAuthorityError>> PatchStandaloneCertificateAuthorityAsResult(PatchStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchStandaloneCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.StandaloneCertificateAuthority` · Source: `src/Aembit/Api/Sta
 
 - **Signature**: `PostStandaloneCertificateAuthority(PostStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StandaloneCertificateResponseDto`
+- **Result**: `Task<ApiResult<StandaloneCertificateResponseDto, PostStandaloneCertificateAuthorityError>> PostStandaloneCertificateAuthorityAsResult(PostStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostStandaloneCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.StandaloneCertificateAuthority` · Source: `src/Aembit/Api/Sta
 
 - **Signature**: `PutStandaloneCertificateAuthority(PutStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StandaloneCertificateResponseDto`
+- **Result**: `Task<ApiResult<StandaloneCertificateResponseDto, PutStandaloneCertificateAuthorityError>> PutStandaloneCertificateAuthorityAsResult(PutStandaloneCertificateAuthorityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutStandaloneCertificateAuthorityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

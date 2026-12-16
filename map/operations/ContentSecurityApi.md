@@ -11,6 +11,7 @@ Accessor: `client.ContentSecurityApi` · Source: `src/Aembit/Api/ContentSecurity
 - **Signature**: `DeleteContentSecurity(DeleteContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteContentSecurityError>> DeleteContentSecurityAsResult(DeleteContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteContentSecurityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.ContentSecurityApi` · Source: `src/Aembit/Api/ContentSecurity
 - **Signature**: `GetContentSecurity(GetContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1ContentSecurityResponse`
+- **Result**: `Task<ApiResult<ApiV1ContentSecurityResponse, GetContentSecurityError>> GetContentSecurityAsResult(GetContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetContentSecurityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.ContentSecurityApi` · Source: `src/Aembit/Api/ContentSecurity
 - **Signature**: `GetContentSecurityList(GetContentSecurityListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `ContentSecurityDtoListDto`
+- **Result**: `Task<ApiResult<ContentSecurityDtoListDto, GetContentSecurityListError>> GetContentSecurityListAsResult(GetContentSecurityListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetContentSecurityListError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.ContentSecurityApi` · Source: `src/Aembit/Api/ContentSecurity
 - **Signature**: `PatchContentSecurity(PatchContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1ContentSecurityResponse`
+- **Result**: `Task<ApiResult<ApiV1ContentSecurityResponse, PatchContentSecurityError>> PatchContentSecurityAsResult(PatchContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchContentSecurityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.ContentSecurityApi` · Source: `src/Aembit/Api/ContentSecurity
 
 - **Signature**: `PostContentSecurity(PostContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1ContentSecurityResponse`
+- **Result**: `Task<ApiResult<ApiV1ContentSecurityResponse, PostContentSecurityError>> PostContentSecurityAsResult(PostContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostContentSecurityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.ContentSecurityApi` · Source: `src/Aembit/Api/ContentSecurity
 
 - **Signature**: `PutContentSecurity(PutContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1ContentSecurityResponse`
+- **Result**: `Task<ApiResult<ApiV1ContentSecurityResponse, PutContentSecurityError>> PutContentSecurityAsResult(PutContentSecurityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutContentSecurityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

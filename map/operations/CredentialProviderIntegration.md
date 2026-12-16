@@ -11,6 +11,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 - **Signature**: `DeleteCredentialProviderIntegration(DeleteCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCredentialProviderIntegrationError>> DeleteCredentialProviderIntegrationAsResult(DeleteCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCredentialProviderIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 - **Signature**: `GetCredentialProviderIntegration(GetCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1CredentialIntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV1CredentialIntegrationsResponse, GetCredentialProviderIntegrationError>> GetCredentialProviderIntegrationAsResult(GetCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProviderIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 - **Signature**: `GetCredentialProviderIntegrationList(GetCredentialProviderIntegrationListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Type`
 - **Returns**: `IReadOnlyList<GuidStringKeyValuePairDto>`
+- **Result**: `Task<ApiResult<IReadOnlyList<GuidStringKeyValuePairDto>, GetCredentialProviderIntegrationListError>> GetCredentialProviderIntegrationListAsResult(GetCredentialProviderIntegrationListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProviderIntegrationListError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 - **Signature**: `GetCredentialProviderIntegrations(GetCredentialProviderIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `ListCredentialProviderIntegrationDtoListDto`
+- **Result**: `Task<ApiResult<ListCredentialProviderIntegrationDtoListDto, GetCredentialProviderIntegrationsError>> GetCredentialProviderIntegrationsAsResult(GetCredentialProviderIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCredentialProviderIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +75,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 - **Signature**: `PatchCredentialProviderIntegration(PatchCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1CredentialIntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV1CredentialIntegrationsResponse, PatchCredentialProviderIntegrationError>> PatchCredentialProviderIntegrationAsResult(PatchCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchCredentialProviderIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +91,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 
 - **Signature**: `PostCredentialProviderIntegration(PostCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1CredentialIntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV1CredentialIntegrationsResponse, PostCredentialProviderIntegrationError>> PostCredentialProviderIntegrationAsResult(PostCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostCredentialProviderIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +107,7 @@ Accessor: `client.CredentialProviderIntegration` · Source: `src/Aembit/Api/Cred
 
 - **Signature**: `PutCredentialProviderIntegration(PutCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1CredentialIntegrationsResponse`
+- **Result**: `Task<ApiResult<ApiV1CredentialIntegrationsResponse, PutCredentialProviderIntegrationError>> PutCredentialProviderIntegrationAsResult(PutCredentialProviderIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutCredentialProviderIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.DiscoveryIntegration` · Source: `src/Aembit/Api/DiscoveryInte
 - **Signature**: `DeleteDiscoveryIntegration(DeleteDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDiscoveryIntegrationError>> DeleteDiscoveryIntegrationAsResult(DeleteDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDiscoveryIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.DiscoveryIntegration` · Source: `src/Aembit/Api/DiscoveryInte
 - **Signature**: `GetDiscoveryIntegration(GetDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DiscoveryIntegrationDto`
+- **Result**: `Task<ApiResult<DiscoveryIntegrationDto, GetDiscoveryIntegrationError>> GetDiscoveryIntegrationAsResult(GetDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDiscoveryIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.DiscoveryIntegration` · Source: `src/Aembit/Api/DiscoveryInte
 - **Signature**: `GetDiscoveryIntegrations(GetDiscoveryIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`
 - **Returns**: `DiscoveryIntegrationListDto`
+- **Result**: `Task<ApiResult<DiscoveryIntegrationListDto, GetDiscoveryIntegrationsError>> GetDiscoveryIntegrationsAsResult(GetDiscoveryIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDiscoveryIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.DiscoveryIntegration` · Source: `src/Aembit/Api/DiscoveryInte
 - **Signature**: `PatchDiscoveryIntegration(PatchDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DiscoveryIntegrationDto`
+- **Result**: `Task<ApiResult<DiscoveryIntegrationDto, PatchDiscoveryIntegrationError>> PatchDiscoveryIntegrationAsResult(PatchDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchDiscoveryIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.DiscoveryIntegration` · Source: `src/Aembit/Api/DiscoveryInte
 
 - **Signature**: `PostDiscoveryIntegration(PostDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DiscoveryIntegrationDto`
+- **Result**: `Task<ApiResult<DiscoveryIntegrationDto, PostDiscoveryIntegrationError>> PostDiscoveryIntegrationAsResult(PostDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostDiscoveryIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +89,7 @@ Accessor: `client.DiscoveryIntegration` · Source: `src/Aembit/Api/DiscoveryInte
 
 - **Signature**: `PutDiscoveryIntegration(PutDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DiscoveryIntegrationDto`
+- **Result**: `Task<ApiResult<DiscoveryIntegrationDto, PutDiscoveryIntegrationError>> PutDiscoveryIntegrationAsResult(PutDiscoveryIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDiscoveryIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

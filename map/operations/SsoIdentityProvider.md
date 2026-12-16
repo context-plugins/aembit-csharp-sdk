@@ -11,6 +11,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 - **Signature**: `DeleteIdentityProvider(DeleteIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteIdentityProviderError>> DeleteIdentityProviderAsResult(DeleteIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIdentityProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 - **Signature**: `GetIdentityProvider(GetIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1SsoIdpsResponse`
+- **Result**: `Task<ApiResult<ApiV1SsoIdpsResponse, GetIdentityProviderError>> GetIdentityProviderAsResult(GetIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdentityProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 - **Signature**: `GetIdentityProviderVerification(GetIdentityProviderVerificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GenericResponseDto`
+- **Result**: `Task<ApiResult<GenericResponseDto, GetIdentityProviderVerificationError>> GetIdentityProviderVerificationAsResult(GetIdentityProviderVerificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdentityProviderVerificationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +57,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 - **Signature**: `GetIdentityProviders(GetIdentityProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `SsoIdentityProviderDtoListDto`
+- **Result**: `Task<ApiResult<SsoIdentityProviderDtoListDto, GetIdentityProvidersError>> GetIdentityProvidersAsResult(GetIdentityProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdentityProvidersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +73,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 - **Signature**: `PatchIdentityProvider(PatchIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiV1SsoIdpsResponse`
+- **Result**: `Task<ApiResult<ApiV1SsoIdpsResponse, PatchIdentityProviderError>> PatchIdentityProviderAsResult(PatchIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchIdentityProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +89,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 
 - **Signature**: `PostIdentityProvider(PostIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1SsoIdpsResponse`
+- **Result**: `Task<ApiResult<ApiV1SsoIdpsResponse, PostIdentityProviderError>> PostIdentityProviderAsResult(PostIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostIdentityProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +105,7 @@ Accessor: `client.SsoIdentityProvider` · Source: `src/Aembit/Api/SsoIdentityPro
 
 - **Signature**: `PutIdentityProvider(PutIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiV1SsoIdpsResponse`
+- **Result**: `Task<ApiResult<ApiV1SsoIdpsResponse, PutIdentityProviderError>> PutIdentityProviderAsResult(PutIdentityProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutIdentityProviderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

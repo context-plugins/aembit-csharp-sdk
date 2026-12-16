@@ -56,6 +56,35 @@ public sealed class AccessPolicyDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Delete an Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Delete an Access Policy.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteAccessPolicyError>> DeleteAccessPolicyAsResult(DeleteAccessPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-policies/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteAccessPolicyError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Access Policies
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +99,38 @@ public sealed class AccessPolicyDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/access-policies"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PolicyListDto>(),
+            GetAccessPoliciesError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Access Policies
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PolicyListDto"/> of <see cref="GetAccessPoliciesError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a page of Access Policies.
+    /// </remarks>
+    public Task<ApiResult<PolicyListDto, GetAccessPoliciesError>> GetAccessPoliciesAsResult(GetAccessPoliciesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/access-policies"),
             [],
             [
@@ -121,6 +182,32 @@ public sealed class AccessPolicyDeprecated
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PolicyExternalDto"/> of <see cref="GetAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Get the Access Policy identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<PolicyExternalDto, GetAccessPolicyError>> GetAccessPolicyAsResult(GetAccessPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-policies/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PolicyExternalDto>(),
+            GetAccessPolicyError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get the identified Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolicyExternalDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessPolicyByWorkloadsError"/> when the server returns an error response.</exception>
     /// <remarks>
@@ -130,6 +217,35 @@ public sealed class AccessPolicyDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}"),
+            [
+                new TemplateParam("clientWorkloadId", request.ClientWorkloadId),
+                new TemplateParam("serverWorkloadId", request.ServerWorkloadId),
+            ],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PolicyExternalDto>(),
+            GetAccessPolicyByWorkloadsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get the identified Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PolicyExternalDto"/> of <see cref="GetAccessPolicyByWorkloadsError"/> instance.</returns>
+    /// <remarks>
+    /// Get the Access Policy identified by a Client and Server Workload.
+    /// </remarks>
+    public Task<ApiResult<PolicyExternalDto, GetAccessPolicyByWorkloadsError>> GetAccessPolicyByWorkloadsAsResult(GetAccessPolicyByWorkloadsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}"),
             [
                 new TemplateParam("clientWorkloadId", request.ClientWorkloadId),
@@ -176,6 +292,35 @@ public sealed class AccessPolicyDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Patch an Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PolicyDto"/> of <see cref="PatchAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Patch an Access Policy.
+    /// </remarks>
+    public Task<ApiResult<PolicyDto, PatchAccessPolicyError>> PatchAccessPolicyAsResult(PatchAccessPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-policies/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PolicyDto>(),
+            PatchAccessPolicyError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -190,6 +335,35 @@ public sealed class AccessPolicyDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/access-policies"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PolicyDto>(),
+            PostAccessPolicyError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create an Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PolicyDto"/> of <see cref="PostAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Create an Access Policy.
+    /// </remarks>
+    public Task<ApiResult<PolicyDto, PostAccessPolicyError>> PostAccessPolicyAsResult(PostAccessPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/access-policies"),
             [],
             [],
@@ -236,6 +410,35 @@ public sealed class AccessPolicyDeprecated
             cancellationToken);
 
     /// <summary>
+    /// Add a note to an Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="PostAccessPolicyNoteError"/> instance.</returns>
+    /// <remarks>
+    /// Add a note to an Access Policy.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, PostAccessPolicyNoteError>> PostAccessPolicyNoteAsResult(PostAccessPolicyNoteRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-policies/{id}/notes"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            VoidResponse.Instance,
+            PostAccessPolicyNoteError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -250,6 +453,35 @@ public sealed class AccessPolicyDeprecated
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/access-policies"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PolicyDto>(),
+            PutAccessPolicyError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update an Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PolicyDto"/> of <see cref="PutAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Update an Access Policy.
+    /// </remarks>
+    public Task<ApiResult<PolicyDto, PutAccessPolicyError>> PutAccessPolicyAsResult(PutAccessPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/access-policies"),
             [],
             [],

@@ -11,6 +11,7 @@ Accessor: `client.Credentials` · Source: `src/Aembit/Api/Credentials.cs` · 1 o
 - **Auth**: `options.EdgeApiAuth`
 - **Signature**: `EdgeApiGetCredentials(EdgeApiGetCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CredentialsResponse`
+- **Result**: `Task<ApiResult<CredentialsResponse, EdgeApiGetCredentialsError>> EdgeApiGetCredentialsAsResult(EdgeApiGetCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EdgeApiGetCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [400, 401, 403, 429, 500] · `TryGetCredentialsResponse([NotNullWhen(true)] out CredentialsResponse? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

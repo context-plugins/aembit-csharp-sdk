@@ -11,6 +11,7 @@ Accessor: `client.Routing` · Source: `src/Aembit/Api/Routing.cs` · 5 operation
 - **Signature**: `GetRouting(GetRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `RoutingDto`
+- **Result**: `Task<ApiResult<RoutingDto, GetRoutingError>> GetRoutingAsResult(GetRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRoutingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 403, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.Routing` · Source: `src/Aembit/Api/Routing.cs` · 5 operation
 - **Signature**: `GetRoutings(GetRoutingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`
 - **Returns**: `RoutingDtoListDto`
+- **Result**: `Task<ApiResult<RoutingDtoListDto, GetRoutingsError>> GetRoutingsAsResult(GetRoutingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRoutingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -41,6 +43,7 @@ Accessor: `client.Routing` · Source: `src/Aembit/Api/Routing.cs` · 5 operation
 - **Signature**: `PatchRouting(PatchRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `RoutingDto`
+- **Result**: `Task<ApiResult<RoutingDto, PatchRoutingError>> PatchRoutingAsResult(PatchRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchRoutingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.Routing` · Source: `src/Aembit/Api/Routing.cs` · 5 operation
 
 - **Signature**: `PostRouting(PostRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `RoutingDto`
+- **Result**: `Task<ApiResult<RoutingDto, PostRoutingError>> PostRoutingAsResult(PostRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostRoutingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 403] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.Routing` · Source: `src/Aembit/Api/Routing.cs` · 5 operation
 
 - **Signature**: `PutRouting(PutRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `RoutingDto`
+- **Result**: `Task<ApiResult<RoutingDto, PutRoutingError>> PutRoutingAsResult(PutRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutRoutingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -56,6 +56,35 @@ public sealed class TrustProviderSecret
             cancellationToken);
 
     /// <summary>
+    /// Delete a Trust Provider Secret
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteTrustProviderSecretError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a Trust Provider Secret identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteTrustProviderSecretError>> DeleteTrustProviderSecretAsResult(DeleteTrustProviderSecretRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/trust-providers/{tpId}/secrets/{secretId}"),
+            [new TemplateParam("tpId", request.TpId), new TemplateParam("secretId", request.SecretId)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteTrustProviderSecretError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a Trust Provider Secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +99,32 @@ public sealed class TrustProviderSecret
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/trust-providers/{tpId}/secrets/{secretId}"),
+            [new TemplateParam("tpId", request.TpId), new TemplateParam("secretId", request.SecretId)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TrustProviderDto>(),
+            GetTrustProviderSecretError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a Trust Provider Secret
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderDto"/> of <see cref="GetTrustProviderSecretError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Trust Provider Secret identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderDto, GetTrustProviderSecretError>> GetTrustProviderSecretAsResult(GetTrustProviderSecretRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/trust-providers/{tpId}/secrets/{secretId}"),
             [new TemplateParam("tpId", request.TpId), new TemplateParam("secretId", request.SecretId)],
             [],
@@ -115,6 +170,37 @@ public sealed class TrustProviderSecret
             cancellationToken);
 
     /// <summary>
+    /// Get a page of Trust Provider Secrets
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderSecretDtoListDto"/> of <see cref="GetTrustProvidersSecretsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Trust Provider Secrets.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderSecretDtoListDto, GetTrustProvidersSecretsError>> GetTrustProvidersSecretsAsResult(GetTrustProvidersSecretsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/trust-providers/{tpId}/secrets"),
+            [new TemplateParam("tpId", request.TpId)],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TrustProviderSecretDtoListDto>(),
+            GetTrustProvidersSecretsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a Trust Provider Secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -129,6 +215,35 @@ public sealed class TrustProviderSecret
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/trust-providers/{tpId}/secrets"),
+            [new TemplateParam("tpId", request.TpId)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TrustProviderSecretDto>(),
+            PostTrustProviderSecretError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create a Trust Provider Secret
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TrustProviderSecretDto"/> of <see cref="PostTrustProviderSecretError"/> instance.</returns>
+    /// <remarks>
+    /// Create a Trust Provider Secret.
+    /// </remarks>
+    public Task<ApiResult<TrustProviderSecretDto, PostTrustProviderSecretError>> PostTrustProviderSecretAsResult(PostTrustProviderSecretRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/trust-providers/{tpId}/secrets"),
             [new TemplateParam("tpId", request.TpId)],
             [],

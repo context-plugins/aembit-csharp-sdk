@@ -11,6 +11,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `DeleteAccessPolicyV2(DeleteAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAccessPolicyV2Error>> DeleteAccessPolicyV2AsResult(DeleteAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccessPolicyV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `GetAccessPoliciesV2(GetAccessPoliciesV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`, `query` ← `Query`
 - **Returns**: `GetPolicyDtoListDto`
+- **Result**: `Task<ApiResult<GetPolicyDtoListDto, GetAccessPoliciesV2Error>> GetAccessPoliciesV2AsResult(GetAccessPoliciesV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessPoliciesV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `GetAccessPolicyByWorkloadsV2(GetAccessPolicyByWorkloadsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ClientWorkloadId`, `ServerWorkloadId`
 - **Returns**: `GetPolicyDto`
+- **Result**: `Task<ApiResult<GetPolicyDto, GetAccessPolicyByWorkloadsV2Error>> GetAccessPolicyByWorkloadsV2AsResult(GetAccessPolicyByWorkloadsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessPolicyByWorkloadsV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `GetAccessPolicyCredentialMappingsV2(GetAccessPolicyCredentialMappingsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PolicyNoteDtoListDto`
+- **Result**: `Task<ApiResult<PolicyNoteDtoListDto, GetAccessPolicyCredentialMappingsV2Error>> GetAccessPolicyCredentialMappingsV2AsResult(GetAccessPolicyCredentialMappingsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessPolicyCredentialMappingsV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `GetAccessPolicyNotesV2(GetAccessPolicyNotesV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PolicyNoteDtoListDto`
+- **Result**: `Task<ApiResult<PolicyNoteDtoListDto, GetAccessPolicyNotesV2Error>> GetAccessPolicyNotesV2AsResult(GetAccessPolicyNotesV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessPolicyNotesV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `GetAccessPolicyV2(GetAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GetPolicyDto`
+- **Result**: `Task<ApiResult<GetPolicyDto, GetAccessPolicyV2Error>> GetAccessPolicyV2AsResult(GetAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessPolicyV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +106,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `PatchAccessPolicyV2(PatchAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CreatePolicyDto`
+- **Result**: `Task<ApiResult<CreatePolicyDto, PatchAccessPolicyV2Error>> PatchAccessPolicyV2AsResult(PatchAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchAccessPolicyV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -116,6 +123,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 - **Signature**: `PostAccessPolicyNoteV2(PostAccessPolicyNoteV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PostAccessPolicyNoteV2Error>> PostAccessPolicyNoteV2AsResult(PostAccessPolicyNoteV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostAccessPolicyNoteV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +138,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 
 - **Signature**: `PostAccessPolicyV2(PostAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePolicyDto`
+- **Result**: `Task<ApiResult<CreatePolicyDto, PostAccessPolicyV2Error>> PostAccessPolicyV2AsResult(PostAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostAccessPolicyV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +153,7 @@ Accessor: `client.AccessPolicyV2` · Source: `src/Aembit/Api/AccessPolicyV2.cs` 
 
 - **Signature**: `PutAccessPolicyV2(PutAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePolicyDto`
+- **Result**: `Task<ApiResult<CreatePolicyDto, PutAccessPolicyV2Error>> PutAccessPolicyV2AsResult(PutAccessPolicyV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAccessPolicyV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

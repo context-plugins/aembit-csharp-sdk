@@ -10,6 +10,7 @@ Accessor: `client.SsoSignOnPolicy` · Source: `src/Aembit/Api/SsoSignOnPolicy.cs
 
 - **Signature**: `PutSsoSignonPolicy(PutSsoSignonPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SsoSignInPolicyDto`
+- **Result**: `Task<ApiResult<SsoSignInPolicyDto, PutSsoSignonPolicyError>> PutSsoSignonPolicyAsResult(PutSsoSignonPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutSsoSignonPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

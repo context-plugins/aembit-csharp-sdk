@@ -11,6 +11,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 - **Signature**: `DeleteAgentController(DeleteAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAgentControllerError>> DeleteAgentControllerAsResult(DeleteAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAgentControllerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 - **Signature**: `GetAgentController(GetAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `AgentControllerDto`
+- **Result**: `Task<ApiResult<AgentControllerDto, GetAgentControllerError>> GetAgentControllerAsResult(GetAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAgentControllerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 - **Signature**: `GetAgentControllers(GetAgentControllersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per-page` ← `PerPage`, `filter` ← `Filter`, `order` ← `Order`, `group-by` ← `GroupBy`, `check-tls-type` ← `CheckTlsType`
 - **Returns**: `AgentControllerListDto`
+- **Result**: `Task<ApiResult<AgentControllerListDto, GetAgentControllersError>> GetAgentControllersAsResult(GetAgentControllersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAgentControllersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 - **Signature**: `PatchAgentController(PatchAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `AgentControllerDto`
+- **Result**: `Task<ApiResult<AgentControllerDto, PatchAgentControllerError>> PatchAgentControllerAsResult(PatchAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchAgentControllerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +74,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 
 - **Signature**: `PostAgentController(PostAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AgentControllerDto`
+- **Result**: `Task<ApiResult<AgentControllerDto, PostAgentControllerError>> PostAgentControllerAsResult(PostAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostAgentControllerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 - **Signature**: `PostAgentControllerDeviceCode(PostAgentControllerDeviceCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AgentControllerExternalId`
 - **Returns**: `AgentControllerDeviceCodeDto`
+- **Result**: `Task<ApiResult<AgentControllerDeviceCodeDto, PostAgentControllerDeviceCodeError>> PostAgentControllerDeviceCodeAsResult(PostAgentControllerDeviceCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostAgentControllerDeviceCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +105,7 @@ Accessor: `client.AgentController` · Source: `src/Aembit/Api/AgentController.cs
 
 - **Signature**: `PutAgentController(PutAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AgentControllerDto`
+- **Result**: `Task<ApiResult<AgentControllerDto, PutAgentControllerError>> PutAgentControllerAsResult(PutAgentControllerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAgentControllerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetGenericResponseDto([NotNullWhen(true)] out GenericResponseDto? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

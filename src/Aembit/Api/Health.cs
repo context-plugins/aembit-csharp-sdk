@@ -5,6 +5,7 @@ using Aembit.Core;
 using Aembit.Core.Authentication;
 using Aembit.Core.ErrorResponse;
 using Aembit.Core.Exceptions;
+using Aembit.Core.Models;
 using Aembit.Core.Request;
 using Aembit.Core.Response;
 using Aembit.Models;
@@ -35,6 +36,30 @@ public sealed class Health
     public Task<HealthDto> GetHealth(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/health"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<HealthDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Aembit Cloud API Health
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="HealthDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Get the health of the Aembit Cloud API.
+    /// </remarks>
+    public Task<ApiResult<HealthDto, RawError>> GetHealthAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/health"),
             [],
             [],

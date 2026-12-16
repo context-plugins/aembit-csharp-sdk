@@ -53,6 +53,32 @@ public sealed class WorkloadEvent
             cancellationToken);
 
     /// <summary>
+    /// Get a Workload Event
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="EventDto"/> of <see cref="GetWorkloadEventError"/> instance.</returns>
+    /// <remarks>
+    /// Get a Workload Event.
+    /// </remarks>
+    public Task<ApiResult<EventDto, GetWorkloadEventError>> GetWorkloadEventAsResult(GetWorkloadEventRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/workload-events/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<EventDto>(),
+            GetWorkloadEventError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Workload Events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,46 @@ public sealed class WorkloadEvent
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/workload-events"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("order", request.Order),
+                new Param("search", request.Search),
+                new Param("span-last-minutes", request.SpanLastMinutes),
+                new Param("span-last-hours", request.SpanLastHours),
+                new Param("start-date", request.StartDate?.ToIso8601()),
+                new Param("end-date", request.EndDate?.ToIso8601()),
+                new Param("application-protocol", request.ApplicationProtocol),
+                new Param("severity", request.Severity),
+                new Param("source-workload", request.SourceWorkload),
+                new Param("target-workload", request.TargetWorkload),
+                new Param("user-id", request.UserId),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<EventListDto>(),
+            GetWorkloadEventsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Workload Events
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="EventListDto"/> of <see cref="GetWorkloadEventsError"/> instance.</returns>
+    /// <remarks>
+    /// Get a page of Workload Events.
+    /// </remarks>
+    public Task<ApiResult<EventListDto, GetWorkloadEventsError>> GetWorkloadEventsAsResult(GetWorkloadEventsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/workload-events"),
             [],
             [

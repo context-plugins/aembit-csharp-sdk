@@ -56,6 +56,35 @@ public sealed class AccessConditionApi
             cancellationToken);
 
     /// <summary>
+    /// Delete a single Access Condition
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteAccessConditionError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a specific Access Condition identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteAccessConditionError>> DeleteAccessConditionAsResult(DeleteAccessConditionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-conditions/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteAccessConditionError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get the identified Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +112,32 @@ public sealed class AccessConditionApi
             cancellationToken);
 
     /// <summary>
+    /// Get the identified Access Condition
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AccessConditionDto"/> of <see cref="GetAccessConditionError"/> instance.</returns>
+    /// <remarks>
+    /// Get the Access Condition identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AccessConditionDto, GetAccessConditionError>> GetAccessConditionAsResult(GetAccessConditionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-conditions/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AccessConditionDto>(),
+            GetAccessConditionError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a page of Access Conditions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +152,38 @@ public sealed class AccessConditionApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/access-conditions"),
+            [],
+            [
+                new Param("page", request.Page),
+                new Param("per-page", request.PerPage),
+                new Param("filter", request.Filter),
+                new Param("order", request.Order),
+                new Param("group-by", request.GroupBy),
+            ],
+            [new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AccessConditionDtoAccessConditionListDto>(),
+            GetAccessConditionsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a page of Access Conditions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AccessConditionDtoAccessConditionListDto"/> of <see cref="GetAccessConditionsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a page of Aembit Access Conditions.
+    /// </remarks>
+    public Task<ApiResult<AccessConditionDtoAccessConditionListDto, GetAccessConditionsError>> GetAccessConditionsAsResult(GetAccessConditionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/access-conditions"),
             [],
             [
@@ -146,6 +233,35 @@ public sealed class AccessConditionApi
             cancellationToken);
 
     /// <summary>
+    /// Patch a single Access Condition
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AccessConditionDto"/> of <see cref="PatchAccessConditionError"/> instance.</returns>
+    /// <remarks>
+    /// Patch a specific Access Condition identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AccessConditionDto, PatchAccessConditionError>> PatchAccessConditionAsResult(PatchAccessConditionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-conditions/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AccessConditionDto>(),
+            PatchAccessConditionError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create an Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +292,35 @@ public sealed class AccessConditionApi
             cancellationToken);
 
     /// <summary>
+    /// Create an Access Condition
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AccessConditionDto"/> of <see cref="PostAccessConditionError"/> instance.</returns>
+    /// <remarks>
+    /// Create an Aembit Access Condition which can then be associated with an Access Policy.
+    /// </remarks>
+    public Task<ApiResult<AccessConditionDto, PostAccessConditionError>> PostAccessConditionAsResult(PostAccessConditionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/api/v1/access-conditions"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AccessConditionDto>(),
+            PostAccessConditionError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a single Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -190,6 +335,35 @@ public sealed class AccessConditionApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/api/v1/access-conditions"),
+            [],
+            [],
+            [
+                new HeaderParam("X-Aembit-ResourceSet", request.XAembitResourceSet),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AccessConditionDto>(),
+            PutAccessConditionError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a single Access Condition
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AccessConditionDto"/> of <see cref="PutAccessConditionError"/> instance.</returns>
+    /// <remarks>
+    /// Update a specific Access Condition identified by its ID.
+    /// </remarks>
+    public Task<ApiResult<AccessConditionDto, PutAccessConditionError>> PutAccessConditionAsResult(PutAccessConditionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/api/v1/access-conditions"),
             [],
             [],
